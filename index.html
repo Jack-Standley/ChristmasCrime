@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Christmas’s most wanted</title>
+<title>Christmas Game Night</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F2B25">
 <meta name="robots" content="noindex">
@@ -101,6 +101,51 @@ svg{display:block;max-width:100%}
 .buzz ol{list-style:none;padding:calc(1*var(--u)) 0 0;margin-top:calc(1.1*var(--u));border-top:calc(.25*var(--u)) solid var(--ink);font-size:calc(2.15*var(--u));font-weight:700;line-height:1.3}
 .buzz.hold h2{font-size:calc(9*var(--u));margin:0}
 
+/* Naughty or Nice */
+.rules2{background:var(--paper);color:var(--ink);align-content:center;padding:0 calc(6.7*var(--u))}
+.rules2 h2{font-size:calc(6.25*var(--u));color:var(--red)}.rules2>p{font-size:calc(2.6*var(--u));max-width:31em;margin-top:calc(1.4*var(--u))}.rules2 .steps .big{font-size:calc(4.3*var(--u))}
+.story{background:var(--paper);color:var(--ink);grid-template-columns:61.5% 38.5%;align-items:stretch}
+.story .sheet{display:flex;flex-direction:column;justify-content:center;padding:calc(2*var(--u)) calc(3*var(--u)) calc(2*var(--u)) calc(6.7*var(--u))}
+.story .eyebrow{color:#2C6B4F}.story h2{font-size:calc(4.9*var(--u));margin-top:calc(.3*var(--u))}
+.tale{font-size:calc(2.75*var(--u));line-height:1.32;margin-top:calc(1.6*var(--u))}
+.ask{font-weight:700;font-size:calc(2.75*var(--u));color:var(--red);margin-top:calc(1.8*var(--u))}
+.story .wall{display:grid;place-items:center}.story .wall>svg{position:static;width:calc(31*var(--u));height:auto;animation:pop .4s ease-out}
+.verdict{background:var(--red);grid-template-columns:1fr auto;gap:calc(3*var(--u));padding:0 calc(6.7*var(--u))}
+.verdict h2{font-size:calc(7.2*var(--u));margin-top:calc(.4*var(--u));white-space:nowrap;animation:pop .45s ease-out}
+.tied{font-weight:700;font-size:calc(2.4*var(--u));margin-top:calc(1*var(--u))}
+.verdict.good{background:#1F6347}
+.count{width:calc(34*var(--u));display:grid;gap:calc(1.6*var(--u))}
+.count>div{background:var(--cream);color:var(--ink);padding:calc(1.2*var(--u)) calc(1.6*var(--u));min-height:calc(15*var(--u));opacity:.62}
+.count>.in{opacity:1;box-shadow:0 0 0 calc(.7*var(--u)) var(--gold)}
+.count h3{display:flex;justify-content:space-between;align-items:baseline;font:400 calc(3.6*var(--u))/1.1 Shrikhand,Georgia,serif;color:var(--red)}.count .side-nice h3{color:#1F6347}
+.count p{display:flex;flex-wrap:wrap;gap:calc(.5*var(--u));margin-top:calc(.9*var(--u))}.count .face{width:calc(4.3*var(--u))}.count i{font-size:calc(2.1*var(--u))}
+.tile.naughty{background:var(--red);color:var(--cream)}.tile.nice{background:#2F7F5C;color:var(--cream)}.tile.naughty .score,.tile.nice .score{color:var(--cream)}
+.picks{display:grid;gap:8px}.picks button{background:var(--red);padding:8px 14px 9px;font:400 min(23px,5.5vw)/1.15 Shrikhand,Georgia,serif;text-align:left}.picks .list{background:#2F7F5C}
+.picks small{display:block;font:700 15px/1.2 'Zilla Slab',Georgia,serif;margin-top:2px}
+@media(orientation:portrait){.host.lobby .stage{aspect-ratio:auto;height:min(56.25vw,24vh)}.host.lobby .calls{padding:10px 14px 8px}}
+.calls .tiebreak{grid-template-columns:1fr}
+.votes{display:grid;gap:18px;width:min(100%,560px);height:100%;max-height:560px;padding:8px 0}
+.votes button{font:400 clamp(44px,14vw,76px)/1.05 Shrikhand,Georgia,serif;border:8px solid transparent;background:var(--red);touch-action:manipulation;transition:transform .06s}
+.votes .nice{background:#2F7F5C}.votes button:active{transform:scale(.98)}
+.votes small{display:block;font:700 20px/1.25 'Zilla Slab',Georgia,serif;margin-top:6px}
+.votes.done button{opacity:.4}.votes.done .on{opacity:1;border-color:var(--gold)}
+@media(orientation:landscape) and (max-height:520px){.votes{grid-template-columns:1fr 1fr;width:100%}.votes button{font-size:clamp(34px,13vh,60px)}}
+
+/* Name That Movie */
+.rules3{background:var(--paper);color:var(--ink);align-content:center;padding:0 calc(6.7*var(--u))}
+.rules3 h2{font-size:calc(6.25*var(--u));color:var(--red)}.rules3>p{font-size:calc(2.6*var(--u));max-width:31em;margin-top:calc(1.4*var(--u))}
+.pic{background:#0A0F0D;display:block}.pic img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;animation:fade .35s ease-out}
+.pic h2{position:absolute;left:0;right:0;top:42%;text-align:center;font-size:calc(4*var(--u))}
+.pic .tag{position:absolute;left:0;top:0;background:var(--red);font-weight:700;font-size:calc(2.2*var(--u));padding:calc(.8*var(--u)) calc(1.8*var(--u))}
+.film{background:var(--red);grid-template-columns:1fr calc(44*var(--u));gap:calc(4*var(--u));padding:0 calc(6.7*var(--u))}
+.film .who{align-self:center;padding:0}.film h2{margin-top:calc(.6*var(--u));text-wrap:balance;animation:pop .45s ease-out}.film .from{font-size:calc(2.8*var(--u));font-weight:700}
+.frame{background:var(--cream);padding:calc(1.2*var(--u));justify-self:end;transform:rotate(1.5deg)}.frame img{display:block;max-width:100%;max-height:calc(34*var(--u));margin:0 auto}
+.picks .movies{background:var(--gold);color:var(--ink)}
+.album li img{width:76px;height:46px;object-fit:cover;flex:none;background:var(--ink)}.panel li .plus{background:var(--red);color:var(--cream);text-decoration:none;padding:0 18px;flex:none}.panel li .plus:disabled{opacity:.5}
+.album input{flex:1 1 200px;height:56px;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:0 14px;font-size:18px;font-weight:700;border-radius:0}.album .btn{color:var(--cream)}
+.panel .shot{gap:8px}.shot b{flex:none;width:1.4em;font:400 20px/1 Shrikhand,Georgia,serif;color:var(--red)}.panel .shot span button{display:block;min-height:32px;padding:0;font-size:15px}.panel li .arrow{flex:none;width:46px;padding:0;display:grid;place-items:center;background:var(--ink);color:var(--cream)}.panel li .arrow:disabled{opacity:.25}
+.oops{background:var(--gold);padding:10px 14px;font-weight:700}
+
 /* TV */
 .tv{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;--v:min(1vw,1.7778vh);cursor:default}
 .tvbar{background:var(--pine);border-top:3px solid var(--gold);display:grid;grid-template-columns:calc(14*var(--v)) minmax(0,1fr);gap:calc(1.4*var(--v));align-items:center;padding:calc(1*var(--v)) calc(2.5*var(--v)) calc(1.3*var(--v))}
@@ -184,6 +229,7 @@ svg{display:block;max-width:100%}
 .me footer{text-align:center;padding:4px 16px 14px}
 @media(orientation:landscape) and (max-height:520px){.buzzer{width:min(60vw,68vh);height:min(60vw,68vh);font-size:clamp(34px,13vh,64px)}.me header{padding:6px 18px}.me footer{padding:0 16px 4px}}
 
+@keyframes fade{from{opacity:0}}
 @keyframes show{from{background:#15191A;color:#15191A}}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 @keyframes slam{from{transform:rotate(-4deg) scale(1.7);opacity:0}}
@@ -453,12 +499,87 @@ const FACES = {
 };
 const face = p => `<svg class="face" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#12302A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${FACES[p] || `<rect width="200" height="200" fill="#2C6B4F" stroke="none"/><text x="100" y="140" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="120" fill="#F2BC45" stroke="none">${p[0]}</text>`}</g></svg>`;
 
+/* ---------- Naughty or Nice: true stories from the news ---------- each drawing sits in a 400 x 400 box */
+const STORIES = [
+  { title: 'Ticket or onion?', who: 'The onion Grinch', from: 'CBS News and AP, 2022',
+    story: 'Around the holidays, drivers going a little too fast past a school in the Florida Keys get pulled over by a sheriff’s officer dressed as the Grinch. He gives them a choice: a traffic ticket or an onion.',
+    more: 'Nine times out of ten, drivers take the onion. He says some have eaten it right in front of him.',
+    alt: 'A big onion', art: '<path d="M200 96C186 70 178 48 182 22M200 96c4-28 14-50 30-68M200 96c-22-16-38-30-60-34" fill="none" stroke="#2F7F5C" stroke-width="14"/><path d="M200 92c18 40 140 60 140 156 0 70-62 112-140 112S60 318 60 248c0-96 122-116 140-156z" fill="#F2BC45"/><path d="M200 96c-20 60-68 80-68 152 0 50 28 88 68 110M200 96c20 60 68 80 68 152 0 50-28 88-68 110M200 100v256" fill="none" stroke-width="5"/><path d="M168 360l-12 24M200 362v26M232 360l12 24" fill="none" stroke-width="6"/>' },
+  { title: 'The thoughtful thief', who: 'The laptop thief', from: 'NPR and The Local, 2010',
+    story: 'Somebody stole a professor’s laptop in Sweden. Years of his work were on it, and he had no backup. A week later, an envelope showed up at his home. The thief had copied all of his files and sent them back.',
+    more: 'The thief kept the laptop. The professor said the whole thing gave him hope for humanity.',
+    alt: 'A laptop with a USB stick', art: '<rect x="84" y="84" width="232" height="160" rx="12" fill="#12302A"/><rect x="102" y="102" width="196" height="124" fill="#8CC5E8"/><path d="M200 196c-40-28-52-42-46-60 6-16 32-18 46 4 14-22 40-20 46-4 6 18-6 32-46 60z" fill="#C91F36"/><path d="M44 256h312l-22 40H66z" fill="#CFE0D6"/><path d="M160 268h80" stroke-width="7"/><g transform="rotate(-14 250 336)"><rect x="196" y="316" width="96" height="42" rx="8" fill="#F2BC45"/><rect x="292" y="324" width="34" height="26" fill="#FFF4DF"/></g>' },
+  { title: 'Special delivery', who: 'The poop delivery town', from: 'TIME and Yahoo News, 2013',
+    story: 'A town in Spain got fed up with people who didn’t clean up after their dogs. Volunteers kept watch, and then the town boxed up the poop and delivered it to the owners’ homes, marked “Lost Property.”',
+    more: 'The town delivered 147 of those boxes. It says the mess on its streets dropped by 70 percent.',
+    alt: 'A gift box with a dog poop on top', art: '<rect x="80" y="210" width="240" height="150" fill="#FFF4DF"/><path d="M80 210l-26-34h292l-26 34z" fill="#EADFC4"/><rect x="118" y="262" width="164" height="54" fill="#B5152B"/><text x="200" y="296" text-anchor="middle" font-family="Zilla Slab,Georgia,serif" font-weight="700" font-size="19" fill="#FFF4DF" stroke="none">LOST PROPERTY</text><path d="M122 176c-8-34 20-44 30-44-8-30 18-42 32-42 2-22 14-34 30-38-6 18 16 22 18 42 20 4 30 20 22 40 26 2 36 24 26 42z" fill="#8A5A34"/><circle cx="184" cy="136" r="7" fill="#12302A" stroke="none"/><circle cx="220" cy="136" r="7" fill="#12302A" stroke="none"/><path d="M186 154q16 12 32 0" fill="none" stroke-width="6"/>' },
+  { title: 'Movie night in jail', who: 'The Bambi judge', from: 'NBC News and AP, 2018',
+    story: 'A Missouri man got a year in jail for his part in illegally killing hundreds of deer. The judge added one more thing to his sentence: he had to watch Bambi at least once a month.',
+    more: 'His first movie night had to happen by December 23. The whole group also paid $51,000 in fines and court costs.',
+    alt: 'An old TV with a deer crossing sign on the screen', art: '<path d="M200 84L142 28M200 84l58-56" fill="none"/><rect x="50" y="84" width="300" height="226" rx="20" fill="#8A5A34"/><rect x="76" y="110" width="198" height="174" rx="16" fill="#CFE0D6"/><circle cx="312" cy="142" r="15" fill="#F2BC45"/><circle cx="312" cy="190" r="15" fill="#F2BC45"/><path d="M298 234h28M298 254h28" stroke-width="6"/><path d="M175 122l72 74-72 74-72-74z" fill="#F2BC45"/><path d="M148 220v-22h48l8-20 14-2-4 14-10 14v16M196 220v-14M148 214l-6-12M204 178l-4-16m4 6l-10-6M210 176l6-14m-3 7l9-3" fill="none" stroke-width="7"/><path d="M92 310l-14 40M308 310l14 40" fill="none"/>' },
+  { title: 'The never-ending lunch', who: 'The airport lunch guy', from: 'The Star and Fox News, 2014',
+    story: 'A man in China bought one first-class plane ticket, which got him free meals in the airport lounge. After he ate, he’d move his flight to another day. He did it about 300 times in a year.',
+    more: 'When the airline caught on, he canceled the ticket and got a full refund.',
+    alt: 'A plate of food with a plane ticket', art: '<ellipse cx="200" cy="262" rx="150" ry="96" fill="#FFF4DF"/><ellipse cx="200" cy="256" rx="104" ry="62" fill="#CFE0D6" stroke-width="5"/><path d="M146 262c-8-40 22-62 56-62s60 24 52 60c-4 20-104 22-108 2z" fill="#C97B3C"/><path d="M172 222q14 10 10 30M206 212q14 14 8 38" fill="none" stroke-width="5"/><circle cx="262" cy="276" r="13" fill="#2F7F5C" stroke-width="5"/><circle cx="240" cy="292" r="13" fill="#2F7F5C" stroke-width="5"/><g transform="rotate(-10 200 96)"><rect x="82" y="48" width="236" height="96" rx="10" fill="#B5152B"/><path d="M256 48v96" stroke-dasharray="9 9" stroke-width="5"/><path d="M106 102l92-24c12-3 18 8 6 12l-28 8-20 30-12 3 8-28-26 6-10 12-9 2z" fill="#FFF4DF" stroke-width="5"/></g>' },
+  { title: 'The traveling gnome', who: 'The gnome-napper', from: 'The Irish Times, 2008',
+    story: 'A garden gnome vanished from a yard in England. Seven months later it was back on the doorstep with a photo album of its trip through 12 countries. In the pictures, it rides a motorbike and stands in a shark’s mouth.',
+    more: 'The gnome came home without its feet. A young traveler later admitted he took it, and the gnome got its own children’s books.',
+    alt: 'A garden gnome with a suitcase', art: '<path d="M176 34c60 28 84 76 88 128H92c10-52 40-96 84-128z" fill="#C91F36"/><path d="M106 246h144l18 112H88z" fill="#2F7F5C"/><ellipse cx="178" cy="184" rx="62" ry="38" fill="#F3C6A5"/><path d="M98 186c0 92 38 128 80 142 42-14 80-50 80-142-20 28-54 24-80 24s-60 4-80-24z" fill="#FFF4DF"/><circle cx="178" cy="196" r="17" fill="#E89B7C"/><circle cx="150" cy="176" r="6" fill="#12302A" stroke="none"/><circle cx="206" cy="176" r="6" fill="#12302A" stroke="none"/><path d="M90 162h176" stroke-width="12"/><path d="M302 272v-20h40v20" fill="none"/><rect x="272" y="272" width="100" height="86" rx="8" fill="#F2BC45"/><circle cx="300" cy="304" r="11" fill="#B5152B" stroke-width="5"/><rect x="324" y="316" width="30" height="24" fill="#8CC5E8" stroke-width="5"/>' },
+  { title: 'Paid in full', who: 'The penny guy', from: 'AP and Fox News, 2017',
+    story: 'A Virginia man got mad at the DMV for giving him the runaround. So when he owed it almost $3,000 in sales tax, he rolled in five wheelbarrows with nearly 300,000 pennies.',
+    more: 'The coin machine jammed, so workers had to count them by hand. They were there until about 1 in the morning.',
+    alt: 'A wheelbarrow full of pennies', art: '<g fill="#C97B3C" stroke-width="6"><circle cx="150" cy="150" r="26"/><circle cx="200" cy="138" r="26"/><circle cx="252" cy="150" r="26"/><circle cx="174" cy="112" r="26"/><circle cx="226" cy="108" r="26"/><circle cx="200" cy="74" r="26"/><circle cx="110" cy="168" r="26"/><circle cx="290" cy="168" r="26"/></g><path d="M70 176h262l-46 112H128z" fill="#B5152B"/><path d="M286 288l84-124" fill="none"/><path d="M262 288l20 64M150 288l-34 26" fill="none"/><circle cx="104" cy="326" r="36" fill="#CFE0D6"/><circle cx="104" cy="326" r="8" fill="#12302A"/><circle cx="196" cy="350" r="18" fill="#C97B3C" stroke-width="6"/><circle cx="238" cy="354" r="14" fill="#C97B3C" stroke-width="6"/>' },
+  { title: 'London’s best restaurant', who: 'The fake restaurant guy', from: 'CBC and The Irish Times, 2017',
+    story: 'A writer in London made up a restaurant. It was really just the shed he lived in, with fake reviews and photos of fake food. In about seven months, it was the top-rated restaurant in the city on TripAdvisor.',
+    more: 'So many people begged for a table that he opened for one night. He served ten guests frozen dinners.',
+    alt: 'A garden shed with a fancy awning', art: '<path d="M74 176h252v182H74z" fill="#8A5A34"/><path d="M50 180L200 64l150 116z" fill="#12302A"/><path d="M116 176v182M158 176v60M242 176v60M284 176v182" stroke-width="4"/><rect x="156" y="244" width="88" height="114" fill="#FFF4DF"/><circle cx="228" cy="304" r="6" fill="#12302A" stroke="none"/><path d="M130 206h140l18 38H112z" fill="#C91F36"/><path d="M165 206l-7 38M200 206v38M235 206l7 38" stroke="#FFF4DF" stroke-width="12"/><path d="M130 206h140l18 38H112z" fill="none"/><rect x="146" y="118" width="108" height="42" fill="#F2BC45" stroke-width="6"/><text x="200" y="149" text-anchor="middle" font-family="Shrikhand,Georgia,serif" font-size="28" fill="#12302A" stroke="none">No. 1</text>' },
+  { title: 'Turn that down', who: 'The Barry Manilow judge', from: 'NPR and ABA Journal, 2008',
+    story: 'A Colorado judge got tired of seeing the same people in court for blasting their music. So he made them sit in his courtroom for an hour and listen to things like Barry Manilow and the Barney song, turned up loud.',
+    more: 'The judge says it worked. Fewer of them came back.',
+    alt: 'A boombox blasting music', art: '<path d="M110 146v-44h180v44" fill="none"/><rect x="40" y="146" width="320" height="180" rx="18" fill="#B5152B"/><circle cx="116" cy="246" r="54" fill="#12302A"/><circle cx="116" cy="246" r="26" fill="#CFE0D6"/><circle cx="284" cy="246" r="54" fill="#12302A"/><circle cx="284" cy="246" r="26" fill="#CFE0D6"/><rect x="180" y="206" width="40" height="70" fill="#FFF4DF" stroke-width="6"/><path d="M62 172h276" stroke="#F2BC45" stroke-width="10"/><path d="M52 92V40l40-10v50" fill="none"/><ellipse cx="42" cy="94" rx="13" ry="10" fill="#12302A"/><ellipse cx="82" cy="82" rx="13" ry="10" fill="#12302A"/><path d="M326 96V46" fill="none"/><path d="M326 46q28 6 24 34" fill="none"/><ellipse cx="315" cy="98" rx="13" ry="10" fill="#12302A"/>' },
+  { title: 'The cleaning burglar', who: 'The cleaning burglar', from: 'The Boston Globe, 2019',
+    story: 'A man in Massachusetts came home from work and could tell a stranger had been in his house. Nothing was missing. The beds were made, the toilets were scrubbed, and the toilet paper was folded into roses.',
+    more: 'Every room was cleaned except the kitchen. His best guess is that a cleaning service went to the wrong house.',
+    alt: 'A toilet paper roll with a paper rose', art: '<path d="M126 178h148v170H126z" fill="#FFF4DF"/><path d="M274 214v134l20 26V226z" fill="#EADFC4"/><ellipse cx="200" cy="178" rx="74" ry="30" fill="#FFF4DF"/><path d="M160 262h80M160 304h80" stroke="#CFC4AC" stroke-width="6"/><path d="M200 170c-52 4-78-30-62-62 8-16 22-22 34-18 2-28 24-40 44-32 26-6 44 14 40 38 24 6 28 40 6 58-14 12-38 18-62 16z" fill="#FFF4DF"/><path d="M200 138c-22 2-34-16-22-32s36-14 40 4-14 26-24 16M160 104c-10 24 6 52 40 54M248 100c14 24-6 56-44 58" fill="none" stroke-width="6"/>' },
+  { title: 'Too many lights', who: 'The Christmas lights guy', from: 'Deseret News, 1994, and WDWinfo',
+    story: 'An Arkansas man’s Christmas display grew to about three million lights, and the crowds jammed his street. Six neighbors sued him. He answered by putting up even more lights.',
+    more: 'He lost in court, all the way up. Then Disney World took the lights and showed them there until 2016.',
+    alt: 'A house covered in Christmas lights', art: '<path d="M70 190h260v168H70z" fill="#1B4238"/><path d="M42 196L200 62l158 134z" fill="#12302A"/><rect x="172" y="262" width="56" height="96" fill="#F2BC45"/><rect x="96" y="226" width="50" height="48" fill="#FFD98A"/><rect x="254" y="226" width="50" height="48" fill="#FFD98A"/><g stroke="none"><circle cx="58" cy="186" r="11" fill="#C91F36"/><circle cx="88" cy="160" r="11" fill="#F2BC45"/><circle cx="118" cy="134" r="11" fill="#8CC5E8"/><circle cx="148" cy="108" r="11" fill="#C91F36"/><circle cx="176" cy="84" r="11" fill="#F2BC45"/><circle cx="342" cy="186" r="11" fill="#F2BC45"/><circle cx="312" cy="160" r="11" fill="#C91F36"/><circle cx="282" cy="134" r="11" fill="#8CC5E8"/><circle cx="252" cy="108" r="11" fill="#F2BC45"/><circle cx="224" cy="84" r="11" fill="#C91F36"/><circle cx="84" cy="208" r="9" fill="#8CC5E8"/><circle cx="122" cy="208" r="9" fill="#C91F36"/><circle cx="160" cy="208" r="9" fill="#F2BC45"/><circle cx="200" cy="208" r="9" fill="#8CC5E8"/><circle cx="240" cy="208" r="9" fill="#C91F36"/><circle cx="278" cy="208" r="9" fill="#F2BC45"/><circle cx="316" cy="208" r="9" fill="#8CC5E8"/><circle cx="84" cy="300" r="9" fill="#F2BC45"/><circle cx="84" cy="336" r="9" fill="#C91F36"/><circle cx="122" cy="318" r="9" fill="#8CC5E8"/><circle cx="154" cy="300" r="9" fill="#C91F36"/><circle cx="154" cy="336" r="9" fill="#F2BC45"/><circle cx="316" cy="300" r="9" fill="#C91F36"/><circle cx="316" cy="336" r="9" fill="#8CC5E8"/><circle cx="278" cy="318" r="9" fill="#F2BC45"/><circle cx="246" cy="300" r="9" fill="#8CC5E8"/><circle cx="246" cy="336" r="9" fill="#C91F36"/></g>' }
+];
+const sketch = s => `<svg viewBox="0 0 400 400" role="img" aria-label="${s.alt}"><g stroke="#12302A" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">${s.art}</g></svg>`;
+
+/* Name That Movie: Jack adds the pictures from his phone. Each of these says what to look for, with none of the main characters in it.
+   Every title is one YouGov counts as a Christmas movie in its polls. The one people argue about, The Nightmare Before Christmas, gets a yes from 73% (December 2025). */
+const MOVIES = [
+  ['Jingle All the Way', 1996, 'The Turbo Man doll, or the crowd outside the toy store'],
+  ['Home Alone', 1990, 'The big brick house from outside, or the paint cans on the stairs'],
+  ['Home Alone 2: Lost in New York', 1992, 'The toy store, Duncan’s Toy Chest, from outside'],
+  ['Elf', 2003, 'The narwhal, or Santaland inside the Gimbels store'],
+  ['A Christmas Story', 1983, 'The leg lamp in the front window'],
+  ['Christmas Vacation', 1989, 'The house covered in lights, or the dried-out turkey'],
+  ['The Polar Express', 2004, 'The train in the snow, or the golden ticket'],
+  ['How the Grinch Stole Christmas', 2000, 'The town of Whoville, all decorated'],
+  ['The Nightmare Before Christmas', 1993, 'The curly hill in front of the moon, or the trees with holiday doors'],
+  ['The Santa Clause', 1994, 'The sleigh and reindeer up on the roof'],
+  ['Rudolph the Red-Nosed Reindeer', 1964, 'The toys on the Island of Misfit Toys'],
+  ['A Charlie Brown Christmas', 1965, 'The sad little tree by itself'],
+  ['Frosty the Snowman', 1969, 'The magic hat by itself'],
+  ['It’s a Wonderful Life', 1946, 'The snowy bridge, or the Bedford Falls sign'],
+  ['Miracle on 34th Street', 1947, 'The bags of mail in the courtroom, or the parade'],
+  ['The Muppet Christmas Carol', 1992, 'The rooftops of London at the very start'],
+  ['Christmas with the Kranks', 2004, 'The street with a Frosty on every roof'],
+  ['Deck the Halls', 2006, 'The house with way too many lights'],
+  ['Klaus', 2019, 'The gloomy, snowy town near the start'],
+  ['Arthur Christmas', 2011, 'Santa’s giant high-tech sleigh'],
+  ['White Christmas', 1954, 'The inn in Vermont']
+].map(([title, year, look]) => ({ title, year, look }));
+
 /* ---------- Live sync ----------
    Every device talks through three free public message relays at once (MQTT over a secure WebSocket),
    so the game keeps going as long as one is up. Messages are scrambled with a key before they leave the device.
    The latest message on each topic is kept, so anyone who joins late or reloads catches up right away. */
 const RELAYS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
-const ROOM = 'xmw-7d1f0c94b2a64e83';
+const ROOM = 'xgn-41c8e7a05b9d43f2';
 const SECRET = 'christmas-most-wanted/9f27c1ab-5e0d-4b7a-8d53-61f0c2b9e744';
 const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const relays = local && new URLSearchParams(location.search).get('relay') ? new URLSearchParams(location.search).get('relay').split(',') : RELAYS;
@@ -651,22 +772,34 @@ const known = name => PLAYERS.find(p => p.toLowerCase() === name.toLowerCase());
 const LINK = location.origin + location.pathname.replace(/index\.html$/, '').replace(/\.html$/, /github\.io$/.test(location.hostname) ? '' : '.html');
 const SHORT = LINK.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-/* Every slide in order. k = how many charges are uncovered. */
-const SLIDES = [{ t: 'cover' }, { t: 'rules' }];
-SUSPECTS.forEach((s, n) => { for (let k = 0; k <= s.charges.length; k++) SLIDES.push({ t: 'clue', n, k }); SLIDES.push({ t: 'answer', n }); });
-SLIDES.push({ t: 'end' });
+/* Every slide of every game, in order. '' is the start screen, where Jack picks a game. k = how many charges are uncovered. */
+const DECKS = { '': [{ t: 'cover' }], crimes: [{ t: 'rules' }], list: [{ t: 'rules2' }] };
+SUSPECTS.forEach((s, n) => { for (let k = 0; k <= s.charges.length; k++) DECKS.crimes.push({ t: 'clue', n, k }); DECKS.crimes.push({ t: 'answer', n }); });
+STORIES.forEach((s, n) => DECKS.list.push({ t: 'story', n }, { t: 'verdict', n }));
+DECKS.crimes.push({ t: 'end' }); DECKS.list.push({ t: 'end' });
+Object.defineProperty(DECKS, 'movies', { enumerable: true, get: () => [{ t: 'rules3' }, ...(state.reel || []).flatMap(x => [{ t: 'pic', n: x.k }, { t: 'film', n: x.k }]), { t: 'end' }] }); // as many as Jack has added pictures for
+const GAMES = { crimes: 'Christmas’s Most Wanted', list: 'Naughty or Nice', movies: 'Name That Movie' };
 
-/* The game. Jack's device is the only one that changes it; everyone else just shows it.
-   round changes every time the buttons open again. buzz = who has pressed, first to last. out = presses already answered wrong. */
-const fresh = () => ({ seq: 0, host: '', at: 0, proof: false, seen: {}, won: {}, players: [], gone: {}, round: rand(), buzz: [], out: {}, t0: 0, turn: 0 });
+/* What's going on. Jack's device is the only one that changes it; everyone else just shows it.
+   round changes every time the buttons open again. buzz = who has pressed, first to last. out = presses already answered wrong.
+   votes = who voted what on this story. tally = the result of each finished story. books = the other game, put away until it's picked again. */
+const blank = () => ({ at: 0, seen: {}, won: {}, tally: {} });
+const fresh = () => ({ seq: 0, host: '', game: '', ...blank(), books: {}, proof: false, players: [], gone: {}, round: rand(), buzz: [], out: {}, t0: 0, turn: 0, votes: {}, tie: false, reel: [] });
 let state = fresh(), live = false, net = null, role = '', me = null;
 const people = new Map(); // everyone with a phone: id -> { id, name, icon, t }
 
-const slide = () => SLIDES[Math.min(state.at, SLIDES.length - 1)];
-const total = id => SUSPECTS.reduce((a, s, n) => a + ((state.won[n] || {})[id] || 0), 0);
+const shots = new Map(); // movie pictures on this device: key -> picture. reel says which ones are in the game, in order
+const okShot = s => typeof s === 'string' && s.length < 420000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
+const reel = k => (state.reel || []).find(x => x.k === k) || { title: '', year: '' };
+const buzzes = d => d.t === 'clue' || d.t === 'pic'; // slides where the buttons are live
+const deck = () => DECKS[state.game] || DECKS[''];
+const slide = () => deck()[Math.min(state.at, deck().length - 1)];
+const sum = (won, id) => Object.values(won || {}).reduce((a, w) => a + (w[id] || 0), 0);
+const total = id => state.game ? sum(state.won, id) : Object.values(state.books).reduce((a, k) => a + sum(k.won, id), 0); // the start screen adds all the games up
+const splitVotes = v => { const c = { naughty: [], nice: [] }; for (const p of state.players) { const x = (v || {})[p.id]; if (x && c[x.v]) c[x.v].push(p); } return c; };
 const label = n => 'Suspect no. ' + (n + 1);
 /* 1 point for the name, plus 1 for every charge still blacked out */
-const worth = d => d.t !== 'clue' && d.t !== 'answer' ? 0 : 1 + SUSPECTS[d.n].charges.length - (d.t === 'clue' ? d.k : state.seen[d.n] ?? SUSPECTS[d.n].charges.length);
+const worth = d => d.t === 'verdict' || d.t === 'pic' || d.t === 'film' ? 1 : d.t !== 'clue' && d.t !== 'answer' ? 0 : 1 + SUSPECTS[d.n].charges.length - (d.t === 'clue' ? d.k : state.seen[d.n] ?? SUSPECTS[d.n].charges.length);
 const okIcon = s => typeof s === 'string' && s.length < 60000 && /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(s);
 const tidy = v => v && typeof v.name === 'string' && v.name.trim() ? { id: v.id, name: v.name.trim().slice(0, 12), icon: okIcon(v.icon) ? v.icon : '', t: +v.t || 0 } : null;
 function pic(p) {
@@ -678,7 +811,7 @@ function pic(p) {
 /* ---------- Slides (the same ones on the TV and on Jack's screen) ---------- */
 const lines = [1, 2, 3, 4, 5, 6, 7].map(f => `<rect x="-3000" y="${948 - 115 * f}" width="7000" height="4" fill="#AFC4B1"/><text x="622" y="${940 - 115 * f}" font-family="Zilla Slab,Georgia,serif" font-weight="700" font-size="34" fill="#3F5F55">${f} ft</text>`).join('');
 const DRAW = {
-  cover: () => { const code = qr(LINK); return `<div><h1>Christmas’s Most Wanted</h1><p>${code ? 'Scan the code with your phone, or go to' : 'To play, go to this link on your phone:'}<b>${esc(SHORT)}</b></p></div><div class="side">${code || `<div class="wreath">${ART.cover}</div>`}</div>`; },
+  cover: () => { const code = qr(LINK); return `<div><h1>Christmas Game Night</h1><p>${code ? 'Scan the code with your phone, or go to' : 'To play, go to this link on your phone:'}<b>${esc(SHORT)}</b></p></div><div class="side">${code || `<div class="wreath">${ART.cover}</div>`}</div>`; },
   rules: () => `<h2>How to play</h2><p>Every charge starts blacked out, and each slide uncovers one more. Hit your button as soon as you know who did it.</p>
     <div class="steps"><div><p class="big">Buzz in</p>The first one to hit the button gets to answer</div><div><p class="big">1 point</p>For naming the right suspect</div><div><p class="big">+1 each</p>For every charge still blacked out</div></div>`,
   clue: (d, prev) => {
@@ -695,12 +828,25 @@ const DRAW = {
     const s = SUSPECTS[d.n];
     return `<h2${s.name.length > 18 ? ' class="long"' : ''}>The case against ${s.name.replace(/^(The|My) /, w => w.toLowerCase())}</h2><ol${s.charges.length > 4 ? ' class="five"' : ''}>${s.charges.map((t, i) => `<li><span class="num">${i + 1}</span><div><b>${t}</b>${s.proof[i]}</div></li>`).join('')}</ol>`;
   },
+  rules2: () => `<h2>Naughty or Nice</h2><p>You’ll see a true story from the news. Vote on your phone: does this one go on the naughty list or the nice list?</p>
+    <div class="steps"><div><p class="big">Vote</p>You can change your mind until Jack counts the votes</div><div><p class="big">Most votes</p>Decides which list it is. If it’s a tie, Jack decides</div><div><p class="big">1 point</p>If you voted the way it went</div></div>`,
+  story: d => { const s = STORIES[d.n]; return `<div class="sheet"><p class="eyebrow">Story ${d.n + 1} of ${STORIES.length}</p><h2 style="font-size:calc(${Math.min(4.9, 88 / s.title.length).toFixed(2)}*var(--u))">${s.title}</h2><p class="tale">${s.story}</p><p class="ask">${s.who}: naughty or nice?</p></div><div class="wall">${sketch(s)}</div>`; },
+  verdict: d => {
+    const s = STORIES[d.n], t = state.tally[d.n] || { votes: {}, v: 'nice' }, c = splitVotes(t.votes), row = (v, name) => `<div class="side-${v}${t.v === v ? ' in' : ''}"><h3>${name}<b>${c[v].length}</b></h3><p>${c[v].map(pic).join('') || '<i>Nobody</i>'}</p></div>`;
+    return `<div class="who"><p class="eyebrow">${s.who} goes on the</p><h2>${t.v === 'naughty' ? 'Naughty list' : 'Nice list'}</h2>${t.tie ? '<p class="tied">It was a tie, so Jack decided.</p>' : ''}<p class="why">${s.more}</p><p class="from">${s.from}</p></div><div class="count">${row('naughty', 'Naughty')}${row('nice', 'Nice')}</div>`;
+  },
+  rules3: () => `<h2>Name That Movie</h2><p>You’ll see a picture from a Christmas movie, but none of the main characters are in it. Hit your button when you know the movie.</p>
+    <div class="steps"><div><p class="big">Buzz in</p>The first one to hit the button gets to answer</div><div><p class="big">1 point</p>For naming the right movie</div><div><p class="big">Wrong?</p>The next one in line gets a turn</div></div>`,
+  pic: d => `${shots.has(d.n) ? `<img src="${shots.get(d.n)}" alt="A picture from a Christmas movie">` : '<h2>One second, the picture’s on its way</h2>'}<p class="tag">Movie ${state.reel.findIndex(x => x.k === d.n) + 1} of ${state.reel.length}</p>`,
+  film: d => { const x = reel(d.n), long = Math.max(...x.title.split(' ').map(w => w.length)); return `<div class="who"><p class="eyebrow">It’s from</p><h2 style="font-size:calc(${Math.min(7.4, 56 / long, 7.4 * Math.sqrt(24 / Math.max(24, x.title.length))).toFixed(2)}*var(--u))">${esc(x.title)}</h2>${x.year ? `<p class="from">${esc(x.year)}</p>` : ''}</div><div class="frame">${shots.has(d.n) ? `<img src="${shots.get(d.n)}" alt="">` : ''}</div>`; },
   end: () => {
-    const r = state.players.map(p => [p, total(p.id)]).sort((a, b) => b[1] - a[1]); if (!r.length) return '<div><h1>Court is adjourned</h1><p>Nobody played.</p></div>';
+    const r = state.players.map(p => [p, total(p.id)]).sort((a, b) => b[1] - a[1]); const head = { list: 'The list is final', movies: 'That’s a wrap' }[state.game] || 'Court is adjourned'; if (!r.length) return `<div><h1>${head}</h1><p>Nobody played.</p></div>`;
     const hi = r[0][1], lo = r[r.length - 1][1], names = v => r.filter(x => x[1] === v).map(x => esc(x[0].name)), top = names(hi), low = names(lo);
-    const say = !hi ? 'No points on the board yet.' : hi === lo ? (r.length > 1 ? 'A perfect tie. Everybody does the dishes.' : `${top[0]} wins with ${pts(hi)}.`)
+    const say = !hi ? 'No points on the board yet.' : hi === lo ? (r.length > 1 ? 'A perfect tie. ' + (state.game === 'list' ? 'Everybody gets a cookie.' : state.game === 'movies' ? 'Everybody gets popcorn.' : 'Everybody does the dishes.') : `${top[0]} wins with ${pts(hi)}.`)
+      : state.game === 'list' ? `${list(top)} ${top.length > 1 ? 'tie for the win' : 'wins'} with ${pts(hi)}. ${list(low)} ${low.length > 1 ? 'get' : 'gets'} coal.`
+      : state.game === 'movies' ? `${list(top)} ${top.length > 1 ? 'tie for the win' : 'wins'} with ${pts(hi)}. ${list(low)} ${low.length > 1 ? 'make' : 'makes'} the popcorn.`
       : `${list(top)} ${top.length > 1 ? 'tie for the win' : 'wins'} with ${pts(hi)} and ${top.length > 1 ? 'pick' : 'picks'} the next movie. ${list(low)} ${low.length > 1 ? 'are' : 'is'} on dish duty.`;
-    return `<div><h1>Court is adjourned</h1><p>${say}</p></div><ol class="rank">${r.map(([p, v]) => `<li><span class="num">${1 + r.filter(x => x[1] > v).length}</span>${pic(p)}<span>${esc(p.name)}</span><span class="score">${v}</span></li>`).join('')}</ol>`;
+    return `<div><h1>${head}</h1><p>${say}</p></div><ol class="rank">${r.map(([p, v]) => `<li><span class="num">${1 + r.filter(x => x[1] > v).length}</span>${pic(p)}<span>${esc(p.name)}</span><span class="score">${v}</span></li>`).join('')}</ol>`;
   }
 };
 const later = b => { const s = Math.max(.01, (b.at - state.t0) / 1000); return s < 10 ? s.toFixed(2) + ' seconds later' : 'a while later'; };
@@ -708,14 +854,14 @@ const nameOf = id => (state.players.find(p => p.id === id) || people.get(id) || 
 let shown = '', shownBuzz = '', prev = null, hold = false;
 function drawStage() {
   const el = $('stage'), d = slide(), view = d.t === 'answer' && state.proof ? 'proof' : d.t;
-  const key = [state.at, view, view === 'end' ? state.players.map(p => p.id + total(p.id) + (people.get(p.id)?.t || '')).join() : ''].join('|');
+  const key = [state.game, state.at, view, view === 'verdict' ? JSON.stringify(state.tally[d.n] || '') + state.players.map(p => p.id + (people.get(p.id)?.t || '')).join() : view === 'end' ? state.players.map(p => p.id + total(p.id) + (people.get(p.id)?.t || '')).join() : view === 'pic' || view === 'film' ? [d.n, shots.has(d.n), view === 'pic' ? state.reel.map(x => x.k).join() : reel(d.n).title] : ''].join('|');
   el.style.setProperty('--n', Math.max(5, state.players.length));
-  if (key !== shown) { el.innerHTML = `<section class="slide ${view}">${DRAW[view](d, prev)}</section>`; shown = key; shownBuzz = ''; prev = d; }
-  const b = d.t === 'clue' ? state.buzz : [], bkey = b.length ? JSON.stringify([b, state.turn]) : hold && d.t === 'clue' ? 'hold' : '';
+  if (key !== shown) { el.innerHTML = `<section class="slide ${view}${view === 'verdict' && (state.tally[d.n] || {}).v !== 'naughty' ? ' good' : ''}">${DRAW[view](d, prev)}</section>`; shown = key; shownBuzz = ''; prev = d; }
+  const b = buzzes(d) ? state.buzz : [], bkey = b.length ? JSON.stringify([b, state.turn]) : hold && buzzes(d) ? 'hold' : d.t === 'story' && state.tie ? 'tie' : '';
   if (bkey === shownBuzz) return; 
-  el.querySelector('.buzz')?.remove(); const again = shownBuzz && shownBuzz !== 'hold' && b[0] && shownBuzz.includes(`[[{"id":"${b[0].id}"`); shownBuzz = bkey; if (!bkey) return;
+  el.querySelector('.buzz')?.remove(); const again = shownBuzz && shownBuzz !== 'hold' && shownBuzz !== 'tie' && b[0] && shownBuzz.includes(`[[{"id":"${b[0].id}"`); shownBuzz = bkey; if (!bkey) return;
   const box = document.createElement('div'); box.className = 'buzz' + (b.length ? '' : ' hold'); if (again) box.style.animation = 'none'; box.setAttribute('role', 'status');
-  box.innerHTML = b.length ? `${pic({ id: b[0].id, name: nameOf(b[0].id) })}<h2>${esc(nameOf(b[0].id))}</h2><p>${state.turn ? 'is up next' : 'buzzed first!'}</p>${b.length > 1 ? `<ol>${b.slice(1, 4).map((x, i) => `<li>${nth(i + 2)}: ${esc(nameOf(x.id))}${state.turn ? '' : ', ' + later(x)}</li>`).join('')}</ol>` : ''}` : '<h2>Buzz!</h2>';
+  box.innerHTML = b.length ? `${pic({ id: b[0].id, name: nameOf(b[0].id) })}<h2>${esc(nameOf(b[0].id))}</h2><p>${state.turn ? 'is up next' : 'buzzed first!'}</p>${b.length > 1 ? `<ol>${b.slice(1, 4).map((x, i) => `<li>${nth(i + 2)}: ${esc(nameOf(x.id))}${state.turn ? '' : ', ' + later(x)}</li>`).join('')}</ol>` : ''}` : bkey === 'tie' ? '<h2>It’s a tie!</h2><p>Jack has to decide</p>' : '<h2>Buzz!</h2>';
   el.append(box);
 }
 /* A slide is always 100 --u wide, so everything on it scales with its box */
@@ -723,8 +869,8 @@ const fit = new ResizeObserver(() => { const el = $('stage'); if (!el) return; c
 const watchStage = () => { shown = shownBuzz = ''; prev = null; fit.disconnect(); fit.observe($('stage')); };
 
 function tile(p, tag, extra = '') {
-  const d = slide(), w = worth(d), got = w ? (state.won[d.n] || {})[p.id] : 0, first = d.t === 'clue' && state.buzz[0]?.id === p.id;
-  return `<${tag} class="tile${got ? ' won' : first ? ' first' : ''}${w || d.t === 'end' ? '' : ' dim'}" data-id="${p.id}" ${extra}>${pic(p)}<span class="name"${p.name.length > 6 ? ` style="font-size:max(10px,${(6.6 / p.name.length).toFixed(2)}em)"` : ''}>${esc(p.name)}</span><span class="score">${total(p.id)}</span>${got ? `<span class="chip">+${got}</span>` : ''}</${tag}>`;
+  const d = slide(), w = worth(d), got = w ? (state.won[d.n] || {})[p.id] : 0, first = buzzes(d) ? state.buzz[0]?.id === p.id : d.t === 'story' && !!state.votes[p.id], mine = role === 'host' && d.t === 'story' && state.votes[p.id];
+  return `<${tag} class="tile${got ? ' won' : mine ? ' ' + mine.v : first ? ' first' : ''}${w || d.t === 'end' || first ? '' : ' dim'}" data-id="${p.id}" ${extra}>${pic(p)}<span class="name"${p.name.length > 6 ? ` style="font-size:max(10px,${(6.6 / p.name.length).toFixed(2)}em)"` : ''}>${esc(p.name)}</span><span class="score">${total(p.id)}</span>${got ? `<span class="chip">+${got}</span>` : ''}</${tag}>`;
 }
 
 /* ---------- Staying awake, connection notice, leaving ---------- */
@@ -779,9 +925,10 @@ async function enter(who) {
 
 /* ---------- Sound (TV only) ---------- */
 let audio = null; function wakeSound() { try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {} }
-function buzzSound() {
+const buzzSound = () => tune([[392, 0], [523, .11]]);
+function tune(notes) {
   if (!audio || audio.state !== 'running') return; const t = audio.currentTime;
-  for (const [f, at] of [[392, 0], [523, .11]]) { const o = audio.createOscillator(), g = audio.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(.16, t + at); g.gain.exponentialRampToValueAtTime(.001, t + at + .3); o.connect(g).connect(audio.destination); o.start(t + at); o.stop(t + at + .32); }
+  for (const [f, at] of notes) { const o = audio.createOscillator(), g = audio.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(.16, t + at); g.gain.exponentialRampToValueAtTime(.001, t + at + .3); o.connect(g).connect(audio.destination); o.start(t + at); o.stop(t + at + .32); }
 }
 
 /* Keep the newest copy of the game */
@@ -795,7 +942,7 @@ function tv() {
     drawStage(); const d = slide(), w = worth(d), n = state.players.length;
     $('tiles').style.setProperty('--n', Math.max(1, n));
     $('tiles').innerHTML = n ? state.players.map(p => tile(p, 'div')).join('') : `<p class="none">${live ? 'Nobody has joined yet' : 'Waiting for Jack to sign in'}</p>`;
-    $('now').innerHTML = w ? `Worth<b>${pts(w)}</b>` : d.t === 'end' ? '<b>Final scores</b>' : n ? `Joined<b>${n}</b>` : '';
+    const voted = state.players.filter(p => state.votes[p.id]).length; $('now').innerHTML = d.t === 'story' ? `Votes in<b>${voted} of ${n}</b>` : d.t === 'verdict' ? 'Points<b>+1 each</b>' : w ? `Worth<b>${pts(w)}</b>` : d.t === 'end' ? '<b>Final scores</b>' : n ? (!state.game && state.players.some(p => total(p.id)) ? 'All games<b>so far</b>' : `Joined<b>${n}</b>`) : '';
     const f = document.fullscreenEnabled && !document.fullscreenElement; $('full').hidden = !(d.t === 'cover' || f) || (d.t !== 'cover' && document.body.classList.contains('idle')); $('full').textContent = f ? 'Full screen' : 'Not the TV?';
   };
   $('full').onclick = () => { if (document.fullscreenEnabled && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else leave(); };
@@ -803,45 +950,57 @@ function tv() {
   let idle; const wake = () => { if (role !== 'tv') return; document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { if (role === 'tv') { document.body.classList.add('idle'); draw(); } }, 3000); }; addEventListener('pointermove', () => { const was = document.body.classList.contains('idle'); wake(); if (was && role === 'tv') draw(); }); wake();
   onkeydown = e => { if (role === 'tv' && (e.key === 'f' || e.key === 'F')) $('full').click(); }; onpointerdown = wakeSound;
   let boss = '';
-  net = new Net(['state', 'p/+', 'b/+'], (t, v) => {
+  const lacking = () => (state.reel || []).filter(x => !shots.has(x.k)).map(x => x.k).join(); let asked = '';
+  net = new Net(['state', 'p/+', 'b/+', 'm/+'], (t, v) => {
     const id = t.slice(2);
-    if (t === 'state') { if (!newer(v)) return; const had = state.round === v.round && (state.buzz.length || hold); state = v; live = true; if (state.buzz.length && !had) buzzSound(); hold = false; if (v.host !== boss) { boss = v.host; hello(); } }
+    if (t === 'state') { if (!newer(v)) return; const had = state.round === v.round && (state.buzz.length || hold), was = [state.game, state.at, state.tie].join(); state = v; const now = slide(); if (now.t === 'verdict' && was !== [v.game, v.at, v.tie].join()) tune((v.tally[now.n] || {}).v === 'naughty' ? [[220, 0], [165, .2]] : [[523, 0], [659, .12], [784, .24]]); live = true; if (state.buzz.length && !had) buzzSound(); hold = false; const need = lacking(); if (v.host !== boss || (need && need !== asked)) { boss = v.host; asked = need; hello(); } for (const k of shots.keys()) if (!(v.reel || []).some(x => x.k === k)) shots.delete(k); }
+    else if (t[0] === 'm') return piece(id, v);
     else if (t[0] === 'p') { const p = tidy(v && { ...v, id }); if (p) people.set(id, p); shown = slide().t === 'end' ? '' : shown; }
     else if (t[0] === 'b') { if (!v || v.r !== state.round || state.buzz.length || hold || v.c <= (state.out[id] || 0) || !state.players.some(p => p.id === id)) return; hold = true; buzzSound(); setTimeout(() => { if (hold) { hold = false; draw(); } }, 4000); }
     draw();
   }, up => { status(up); if (up) hello(); });
-  const hello = () => net?.whisper('tv', { t: 1 }); clearInterval(tick); tick = setInterval(hello, 12000); draw();
+  /* Movie pictures come from Jack's phone in small pieces, ahead of time */
+  const parts = {}; const piece = (k, v) => {
+    if (!v || shots.has(k) || !(v.n > 0 && v.n < 40) || !(v.i >= 0 && v.i < v.n) || typeof v.d !== 'string') return;
+    const p = parts[k] ||= []; p[v.i] = v.d; if (p.filter(x => x !== undefined).length < v.n) return;
+    delete parts[k]; const url = p.join(''); if (!okShot(url)) return; shots.set(k, url); if (!lacking()) hello(); draw();
+  };
+  const hello = () => net?.whisper('tv', { t: 1, have: [...shots.keys()] }); clearInterval(tick); tick = setInterval(hello, 12000); draw();
 }
 
 /* ---------- Player: one big button ---------- */
 function player(who, id) {
   const rec = store.get('me'); me = { id, name: who.name, icon: who.icon || '', t: rec && rec.id === id ? rec.t : Date.now() }; store.set('me', { id, t: me.t });
   people.set(id, me);
-  app.innerHTML = `<main class="me"><header>${pic(me)}<span>${esc(me.name)}</span><b class="score" id="score">0</b></header><div class="pad"><button type="button" class="buzzer off" id="buzzer"></button></div><footer><button type="button" class="btn plain" id="out">Not ${esc(me.name)}?</button></footer></main>`;
-  let sent = null, times = [], hostId = '';
+  app.innerHTML = `<main class="me"><header>${pic(me)}<span>${esc(me.name)}</span><b class="score" id="score">0</b></header><div class="pad"><button type="button" class="buzzer off" id="buzzer"></button><div class="votes" id="votes" hidden><button type="button" class="naughty" data-v="naughty">Naughty</button><button type="button" class="nice" data-v="nice">Nice</button></div></div><footer><button type="button" class="btn plain" id="out">Not ${esc(me.name)}?</button></footer></main>`;
+  let sent = null, vote = null, times = [], hostId = '';
   const clock = () => times.length ? times.reduce((a, b) => b.rtt < a.rtt ? b : a).off : null; // how far this phone's clock is from Jack's
   const sync = () => { for (let i = 0; i < 4; i++) setTimeout(() => net?.whisper('s/' + id, { t0: Date.now() }), i * 350); };
   const draw = () => {
-    const b = $('buzzer'), d = slide(), q = state.buzz.findIndex(x => x.id === id), out = state.out[id] || 0, mine = sent && sent.r === state.round && sent.c > out, got = d.t === 'answer' ? (state.won[d.n] || {})[id] : 0;
-    let cls = 'off', big, small = '';
+    const b = $('buzzer'), d = slide(), q = state.buzz.findIndex(x => x.id === id), out = state.out[id] || 0, mine = sent && sent.r === state.round && sent.c > out, got = d.t === 'answer' || d.t === 'film' ? (state.won[d.n] || {})[id] : 0;
+    let cls = 'off', big, small = ''; const voting = live && d.t === 'story', my = voting ? (vote && vote.r === state.round && vote.c > ((state.votes[id] || {}).c || 0) ? vote.v : (state.votes[id] || {}).v) : '';
+    b.hidden = voting; $('votes').hidden = !voting; $('votes').className = 'votes' + (my ? ' done' : '') + (state.tie ? ' shut' : '');
+    for (const x of $('votes').children) { const on = x.dataset.v === my; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); x.innerHTML = (x.dataset.v === 'nice' ? 'Nice' : 'Naughty') + (on ? `<small>${state.tie ? 'It’s a tie. Jack’s deciding' : 'Your vote'}</small>` : ''); }
     if (!live) { big = 'Hang tight'; small = 'Waiting for Jack'; }
-    else if (d.t === 'clue' && q === 0) { cls = 'first'; big = state.turn ? 'You’re up!' : 'You’re first!'; small = 'Say who did it'; }
-    else if (d.t === 'clue' && q > 0) { cls = 'sent'; big = nth(q + 1); small = nameOf(state.buzz[0].id) + (state.turn ? ' is up' : ' was first'); }
-    else if (d.t === 'clue' && mine) { cls = 'sent'; big = 'Buzzed!'; }
-    else if (d.t === 'clue') { cls = ''; big = 'I know it!'; if (state.buzz.length) small = nameOf(state.buzz[0].id) + ' is answering'; }
-    else if (d.t === 'answer') { big = got ? '+' + got : 'Get ready'; small = got ? 'Nice one' : 'Next suspect coming up'; if (got) cls = 'first'; }
+    else if (buzzes(d) && q === 0) { cls = 'first'; big = state.turn ? 'You’re up!' : 'You’re first!'; small = d.t === 'pic' ? 'Say the movie' : 'Say who did it'; }
+    else if (buzzes(d) && q > 0) { cls = 'sent'; big = nth(q + 1); small = nameOf(state.buzz[0].id) + (state.turn ? ' is up' : ' was first'); }
+    else if (buzzes(d) && mine) { cls = 'sent'; big = 'Buzzed!'; }
+    else if (buzzes(d)) { cls = ''; big = 'I know it!'; if (state.buzz.length) small = nameOf(state.buzz[0].id) + ' is answering'; }
+    else if (d.t === 'answer' || d.t === 'film') { big = got ? '+' + got : 'Get ready'; small = got ? 'Nice one' : d.t === 'film' ? 'Next picture coming up' : 'Next suspect coming up'; if (got) cls = 'first'; }
+    else if (d.t === 'verdict') { const t = state.tally[d.n] || {}, y = (t.votes || {})[id]; const g = (state.won[d.n] || {})[id]; big = g ? '+' + g : t.v === 'naughty' ? 'Naughty' : 'Nice'; small = g ? 'You called it' : y ? 'No point this time' : 'You didn’t vote'; if (g) cls = 'first'; }
     else if (d.t === 'end') { const v = total(id); big = nth(1 + state.players.filter(p => total(p.id) > v).length); small = pts(v); cls = 'first'; }
     else { big = 'Get ready'; small = 'You’re in'; }
     b.className = 'buzzer ' + cls; b.innerHTML = `${big}${small ? `<small>${esc(small)}</small>` : ''}`; b.setAttribute('aria-disabled', String(!!cls)); $('score').textContent = total(id);
   };
   const press = () => {
-    const d = slide(); if (!live || d.t !== 'clue' || state.buzz.some(x => x.id === id) || (sent && sent.r === state.round && sent.c > (state.out[id] || 0))) return;
+    const d = slide(); if (!live || !buzzes(d) || state.buzz.some(x => x.id === id) || (sent && sent.r === state.round && sent.c > (state.out[id] || 0))) return;
     const off = clock(), now = Date.now(); sent = { r: state.round, c: (state.out[id] || 0) + 1, at: off === null ? null : now + off };
     net.say('b/' + id, sent); try { navigator.vibrate?.(60); } catch {} draw();
   };
   const b = $('buzzer'); b.onpointerdown = e => { e.preventDefault(); b.classList.add('down'); press(); }; b.onpointerup = b.onpointerleave = b.onpointercancel = () => b.classList.remove('down');
   b.oncontextmenu = e => e.preventDefault(); onkeydown = e => { if (role === 'player' && (e.key === ' ' || e.key === 'Enter') && !e.repeat && e.target.id !== 'out') { e.preventDefault(); press(); } };
-  $('out').onclick = () => { net.say('p/' + id, null); net.whisper('bye/' + id, { t: me.t }); store.del('me'); setTimeout(() => leave(), 250); };
+  $('votes').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (!v || !live || state.tie || slide().t !== 'story') return; vote = { r: state.round, v, c: Math.max(vote && vote.r === state.round ? vote.c : 0, (state.votes[id] || {}).c || 0) + 1 }; net.say('v/' + id, vote); try { navigator.vibrate?.(40); } catch {} draw(); };
+  $('out').onclick = () => { net.say('v/' + id, null); net.say('p/' + id, null); net.whisper('bye/' + id, { t: me.t }); store.del('me'); setTimeout(() => leave(), 250); };
   net = new Net(['state', 'r/' + id], (t, v) => {
     if (t === 'state') {
       if (!newer(v)) return; state = v; live = true;
@@ -853,28 +1012,80 @@ function player(who, id) {
   net.say('p/' + id, me); clearInterval(tick); tick = setInterval(sync, 25000); draw();
 }
 
+/* ---------- Movie pictures: kept on Jack's phone ---------- */
+const shotBox = {
+  open: () => new Promise((ok, no) => { const q = indexedDB.open('xmw-shots', 1); q.onupgradeneeded = () => q.result.createObjectStore('shots', { keyPath: 'k' }); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); }),
+  async run(mode, fn) { const db = await (this.db ||= this.open()); return new Promise((ok, no) => { const tx = db.transaction('shots', mode), q = fn(tx.objectStore('shots')); tx.oncomplete = () => ok(q.result); tx.onerror = tx.onabort = () => no(tx.error); }); },
+  async all() { return (await this.run('readonly', s => s.getAll())).filter(x => x && x.k && x.title && okShot(x.url)).sort((a, b) => a.o - b.o); },
+  put(x) { return this.run('readwrite', s => s.put(x)); },
+  drop(k) { return this.run('readwrite', s => s.delete(k)).catch(() => {}); }
+};
+/* Make a picture small enough to send quickly but still sharp on a TV */
+const shrink = file => new Promise((ok, no) => {
+  const im = new Image(), src = URL.createObjectURL(file); im.onerror = () => { URL.revokeObjectURL(src); no(new Error('unreadable')); };
+  im.onload = () => {
+    URL.revokeObjectURL(src); const w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'), x = c.getContext('2d'); if (!w || !h) return no(new Error('empty'));
+    for (const [size, q] of [[1280, .8], [1280, .66], [1100, .6], [960, .55], [800, .5], [640, .45]]) {
+      const z = Math.min(1, size / Math.max(w, h)); c.width = Math.max(1, Math.round(w * z)); c.height = Math.max(1, Math.round(h * z)); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      const url = c.toDataURL('image/jpeg', q); if (url.length < 210000) return ok(url);
+    }
+    no(new Error('too big'));
+  }; im.src = src;
+});
+
 /* ---------- Host: Jack ---------- */
 function host() {
-  const TAB = rand(); let remote = null, ready = false, waiting = [], settle = null, tvSeen = 0, away = false, panel = false, armed = '';
+  const TAB = rand(); let remote = null, ready = false, waiting = [], settle = null, tvSeen = 0, tvHave = [], away = false, panel = false, armed = '', album = false, adding = null, oops = '', shelf = [], stocked = false;
   app.innerHTML = `<div class="cover-all"><h1>Getting the game ready</h1></div>`;
-  const commit = () => { state.seq = Math.max(state.seq + 1, Date.now()); state.host = TAB; store.set('game', state); net.say('state', state); draw(); };
-  const go = i => { if (!SLIDES[i]) return; state.at = i; state.proof = false; open(); const d = slide(); if (d.t === 'clue') state.seen[d.n] = d.k; commit(); };
-  const open = () => { state.round = rand(); state.buzz = []; state.out = {}; state.turn = 0; state.t0 = 0; waiting = []; clearTimeout(settle); settle = null; };
-  const award = (id, v) => { const d = slide(), won = state.won[d.n] ||= {}; if (v) won[id] = v; else delete won[id]; };
-  const next = () => { const d = slide(); if (d.t !== 'end') return go(state.at + 1); if (armed !== 'new') { armed = 'new'; return draw(); } armed = ''; newGame(); };
-  const newGame = () => { state.won = {}; state.seen = {}; go(0); };
-  const back = () => {
-    const d = slide(); if (state.proof) { state.proof = false; return commit(); }
-    if (d.t === 'answer') return go(SLIDES.findIndex(x => x.t === 'clue' && x.n === d.n && x.k === (state.seen[d.n] ?? SUSPECTS[d.n].charges.length)));
-    go(state.at - 1);
+  const commit = () => { state.seq = Math.max(state.seq + 1, Date.now()); state.host = TAB; store.set('game2', state); net.say('state', state); draw(); if (Date.now() - tvSeen < 32000) feed(); };
+  const open = () => { state.round = rand(); state.buzz = []; state.out = {}; state.turn = 0; state.t0 = 0; state.votes = {}; state.tie = false; waiting = []; clearTimeout(settle); settle = null; };
+  const go = i => {
+    if (!deck()[i]) return; state.at = i; state.proof = false; open(); const d = slide();
+    if (d.t === 'clue') state.seen[d.n] = d.k;
+    if (d.t === 'story' && state.tally[d.n]) { for (const [id, x] of Object.entries(state.tally[d.n].votes)) state.votes[id] = { v: x.v, c: 0 }; delete state.tally[d.n]; delete state.won[d.n]; } // going back opens the vote again
+    commit();
   };
-  const middle = () => { const d = slide(); if (d.t === 'answer') { state.proof = !state.proof; commit(); } else go(SLIDES.findIndex(x => x.t === 'answer' && x.n === d.n)); };
-  const right = () => { const d = slide(), b = state.buzz[0]; if (!b || d.t !== 'clue') return; award(b.id, worth(d)); middle(); };
+  const put = () => { if (state.game) state.books[state.game] = { at: state.at, seen: state.seen, won: state.won, tally: state.tally, ...(state.game === 'movies' ? { t: slide().t, k: slide().n || '' } : {}) }; };
+  /* Adding or removing a movie picture moves the other slides, so find the one we were on */
+  const refind = (t, k) => { const i = deck().findIndex(x => x.t === t && (x.n || '') === (k || '')); if (i >= 0) return i; return !state.reel.length ? 0 : Math.max(1, Math.min(state.at, deck().length - 1) - (t === 'film' ? 1 : 0)); };
+  const restock = () => { const on = state.game === 'movies' ? slide() : null; shots.clear(); for (const x of shelf) shots.set(x.k, x.url); state.reel = shelf.map(({ k, title, year }) => ({ k, title, year })); if (on) { const at = refind(on.t, on.n); if (at !== state.at || (on.n && !shots.has(on.n))) { state.at = at; open(); } } };
+  /* The TV says which pictures it has. Send it the rest, the one on screen first, a small piece at a time. */
+  let feeding = false; const sentAt = {}, nap = ms => new Promise(r => setTimeout(r, ms));
+  const feed = async () => {
+    if (feeding || !ready || away) return; feeding = true;
+    try {
+      for (;;) {
+        const now = state.game === 'movies' ? Math.max(0, state.reel.findIndex(x => x.k === slide().n)) : 0, order = [...state.reel.slice(now), ...state.reel.slice(0, now)];
+        const x = order.find(x => shots.has(x.k) && !tvHave.includes(x.k) && !(Date.now() - (sentAt[x.k] || 0) < 15000)); if (!x || away || role !== 'host') break;
+        const url = shots.get(x.k), n = Math.ceil(url.length / 16000);
+        for (let i = 0; i < n; i++) { for (let w = 0; w < 80 && net?.relays.some(r => r.up && r.ws && r.ws.bufferedAmount > 90000); w++) await nap(60); if (role !== 'host' || !net) return; await net.whisper('m/' + x.k, { i, n, d: url.slice(i * 16000, (i + 1) * 16000) }); await nap(50); }
+        sentAt[x.k] = Date.now();
+      }
+    } finally { feeding = false; }
+  };
+  const play = g => { put(); state.game = g; const { t, k, ...book } = (g && state.books[g]) || {}; Object.assign(state, blank(), book); if (g === 'movies') { if (t) state.at = refind(t, k); if (!state.reel.length) { state.at = 0; album = true; } } if (!deck()[state.at]) state.at = 0; delete state.books[g]; armed = ''; const d = slide(); state.proof = false; if (d.t === 'story') return go(state.at); open(); commit(); };
+  const award = (id, v) => { const d = slide(), won = state.won[d.n] ||= {}; if (v) won[id] = v; else delete won[id]; };
+  /* Most votes wins. Jack breaks a tie. Everyone who voted the winning way gets a point. */
+  const count = pick => {
+    const d = slide(), c = splitVotes(state.votes), x = c.naughty.length, y = c.nice.length; if (x === y && !pick) { state.tie = true; return commit(); }
+    const v = pick || (x > y ? 'naughty' : 'nice'), votes = {}; for (const [id, o] of Object.entries(state.votes)) votes[id] = { v: o.v };
+    state.tally[d.n] = { v, votes, tie: x === y }; state.won[d.n] = Object.fromEntries(c[v].map(p => [p.id, 1])); state.at++; open(); commit();
+  };
+  const next = () => { const d = slide(); if (d.t === 'cover') return; if (d.t === 'rules3' && !state.reel.length) { album = true; return draw(); } if (d.t === 'story') return state.tie ? null : count(); if (d.t !== 'end') return go(state.at + 1); if (armed !== 'new') { armed = 'new'; return draw(); } armed = ''; newGame(); };
+  const newGame = () => { if (state.game) Object.assign(state, blank()); else state.books = {}; go(0); };
+  const back = () => {
+    const d = slide(); if (state.proof) { state.proof = false; return commit(); } if (state.tie) { state.tie = false; return commit(); }
+    if (d.t === 'answer') return go(deck().findIndex(x => x.t === 'clue' && x.n === d.n && x.k === (state.seen[d.n] ?? SUSPECTS[d.n].charges.length)));
+    if (!state.at) return state.game && play(''); go(state.at - 1);
+  };
+  const middle = () => { const d = slide(); if (d.t === 'end') return play(''); if (d.t === 'rules3') { album = true; return draw(); } if (d.t === 'pic') return go(state.at + 1); if (d.t === 'answer') { state.proof = !state.proof; commit(); } else go(deck().findIndex(x => x.t === 'answer' && x.n === d.n)); };
+  const voted = (id, v) => { if (!v || slide().t !== 'story' || state.tie || v.r !== state.round || !['naughty', 'nice'].includes(v.v) || !(v.c > ((state.votes[id] || {}).c || 0)) || !state.players.some(p => p.id === id)) return; state.votes[id] = { v: v.v, c: v.c }; commit(); };
+  const right = () => { const d = slide(), b = state.buzz[0]; if (!b || !buzzes(d)) return; award(b.id, worth(d)); middle(); };
   const wrong = () => { const b = state.buzz.shift(); if (!b) return; state.out[b.id] = b.c; state.turn++; commit(); };
 
   /* Presses are put in order by when each phone was pressed. The first press opens a short window so a slower connection can't cost anyone first place. */
   const buzzed = (id, v) => {
-    if (!v || slide().t !== 'clue' || v.r !== state.round || !(v.c > (state.out[id] || 0)) || state.buzz.some(b => b.id === id) || waiting.some(b => b.id === id) || !state.players.some(p => p.id === id)) return;
+    if (!v || !buzzes(slide()) || v.r !== state.round || !(v.c > (state.out[id] || 0)) || state.buzz.some(b => b.id === id) || waiting.some(b => b.id === id) || !state.players.some(p => p.id === id)) return;
     const now = Date.now(), b = { id, c: v.c, at: typeof v.at === 'number' ? Math.min(now, Math.max(now - 4000, v.at)) : now - 120 };
     if (state.buzz.length) { const [top, ...rest] = state.buzz; state.buzz = [top, ...[...rest, b].sort((x, y) => x.at - y.at)]; return commit(); }
     waiting.push(b); if (!settle) settle = setTimeout(() => { settle = null; state.buzz = waiting.sort((x, y) => x.at - y.at); waiting = []; if (!state.turn) state.t0 = state.buzz[0].at; commit(); }, 450);
@@ -888,56 +1099,102 @@ function host() {
   };
   const remove = id => { state.gone[id] = people.get(id)?.t || Date.now(); state.players = state.players.filter(p => p.id !== id); state.buzz = state.buzz.filter(b => b.id !== id); people.delete(id); net.say('p/' + id, null); };
 
+  /* A game started before Naughty or Nice was added carries over */
+  function earlier() { const o = store.get('game'); if (!o || typeof o.at !== 'number' || !o.players) return null; const book = { at: Math.max(0, o.at - 1), seen: o.seen || {}, won: o.won || {}, tally: {} }; return { seq: 1, players: o.players, gone: {}, books: book.at || Object.keys(book.won).length ? { crimes: book } : {} }; }
+  /* Pictures play in the order they're listed: easiest first. New ones slot in where MOVIES ranks them, and the arrows move them. */
+  const rankOf = x => { const i = MOVIES.findIndex(m => m.title === x.title); return i < 0 ? 999 : i; };
+  const slot = x => { const i = shelf.findIndex(y => rankOf(y) > rankOf(x)); shelf.splice(i < 0 ? shelf.length : i, 0, x); };
+  const inOrder = () => { store.set('order', shelf.map(x => x.k)); restock(); commit(); };
+  const stock = shotBox.all().then(a => { const o = store.get('order') || [], at = x => { const i = o.indexOf(x.k); return i < 0 ? 999 : i; }; shelf = a.sort((x, y) => at(x) - at(y) || rankOf(x) - rankOf(y)); }, () => {}).then(() => { const late = ready && !stocked; stocked = true; if (late && !away) { restock(); commit(); } });
   function begin() {
-    if (ready) return; const mine = store.get('game'); state = { ...fresh(), ...(mine && (!remote || mine.seq >= remote.seq) ? mine : remote || {}) }; if (!SLIDES[state.at]) state.at = 0; live = ready = true;
-    app.innerHTML = `<main class="host"><div class="secret"><div><small id="secretTop"></small><h2 id="secret"></h2></div><button type="button" id="who">Players</button></div><div class="stage" id="stage"></div><section class="calls" id="calls" aria-live="polite"></section><div class="taps" id="taps"></div><nav class="nav"><button type="button" class="btn alt" id="back">Back</button><button type="button" class="btn alt" id="mid"></button><button type="button" class="btn" id="next"></button></nav></main>`;
+    if (ready) return; if (!stocked && !begin.waited) { begin.waited = true; return void Promise.race([stock, nap(1500)]).then(begin); }
+    const mine = store.get('game2') || earlier(); state = { ...fresh(), ...(mine && (!remote || mine.seq >= remote.seq) ? mine : remote || {}) }; if (!DECKS[state.game]) state.game = ''; restock(); if (!deck()[state.at]) state.at = 0; live = ready = true;
+    app.innerHTML = `<main class="host"><div class="secret"><div><small id="secretTop"></small><h2 id="secret"></h2></div><button type="button" id="who">Menu</button></div><div class="stage" id="stage"></div><section class="calls" id="calls" aria-live="polite"></section><div class="taps" id="taps"></div><nav class="nav"><button type="button" class="btn alt" id="back">Back</button><button type="button" class="btn alt" id="mid"></button><button type="button" class="btn" id="next"></button></nav><input type="file" id="shot" accept="image/*" hidden></main>`;
+    $('shot').onchange = addShot;
     watchStage();
-    $('back').onclick = back; $('mid').onclick = middle; $('next').onclick = next; $('who').onclick = () => { panel = true; armed = ''; draw(); };
-    $('taps').onclick = e => { const id = e.target.closest('.tile')?.dataset.id, w = worth(slide()); if (!id || !w) return; award(id, (state.won[slide().n] || {})[id] ? 0 : w); commit(); };
-    $('calls').onclick = e => { if (e.target.id === 'right') right(); if (e.target.id === 'wrong') wrong(); };
-    onkeydown = e => { if (role !== 'host' || panel || away) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (slide().t !== 'end') next(); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (state.at) back(); } };
+    $('back').onclick = back; $('mid').onclick = middle; $('next').onclick = next; $('who').onclick = () => { panel = true; album = false; armed = ''; draw(); };
+    $('taps').onclick = e => { const id = e.target.closest('.tile')?.dataset.id, w = worth(slide()); if (id && slide().t === 'story' && !state.tie) { const x = state.votes[id], c = x ? x.c : 0; if (!x) state.votes[id] = { v: 'naughty', c }; else if (x.v === 'naughty') x.v = 'nice'; else delete state.votes[id]; return commit(); } if (!id || !w) return; award(id, (state.won[slide().n] || {})[id] ? 0 : w); commit(); };
+    $('calls').onclick = e => { if (e.target.id === 'right') right(); if (e.target.id === 'wrong') wrong(); const b = e.target.closest('button')?.dataset || {}; if (b.game) play(b.game); if (b.pick) count(b.pick); };
+    onkeydown = e => { if (role !== 'host' || panel || album || away) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (slide().t !== 'end') next(); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (state.at || state.game) back(); } };
     for (const [id, v] of early) joined(id, v); commit();
   }
   function draw() {
-    if (!ready) return; drawStage(); const d = slide(), s = d.n === undefined ? null : SUSPECTS[d.n], w = worth(d), n = state.players.length, b = state.buzz, full = d.t === 'clue' && d.k === s.charges.length;
+    if (!ready) return; drawStage(); const d = slide(), s = d.n === undefined || state.game !== 'crimes' ? null : SUSPECTS[d.n], tale = state.game === 'list' && d.n !== undefined ? STORIES[d.n] : null, w = worth(d), n = state.players.length, b = state.buzz, full = d.t === 'clue' && d.k === s.charges.length, flick = d.t === 'pic' || d.t === 'film' ? reel(d.n) : null;
     const plain = h => h.replace(/<[^>]+>/g, '');
-    $('secretTop').textContent = s ? 'Only you can see this. It’s' : d.t === 'end' ? 'That’s everybody' : 'Only you can see this. First up is'; $('secret').textContent = plain(s ? s.name : d.t === 'end' ? 'Final scores' : SUSPECTS[0].name);
+    const c = splitVotes(state.votes), quiet = !state.game || state.game === 'list';
+    $('secretTop').textContent = d.t === 'rules3' ? (state.reel.length ? 'Only you can see this. First up is' : 'Add some pictures first') : d.t === 'pic' ? 'Only you can see this. It’s' : d.t === 'film' ? 'It’s from' : !state.game ? 'You’re the host' : d.t === 'story' ? 'Only you can see this. Votes so far' : d.t === 'verdict' ? tale.who : d.t === 'rules2' ? 'First up' : s ? 'Only you can see this. It’s' : d.t === 'end' ? 'That’s everybody' : 'Only you can see this. First up is'; $('secret').textContent = flick ? flick.title : d.t === 'rules3' ? (state.reel[0] || { title: 'Name That Movie' }).title : quiet && d.t !== 'end' ? (!state.game ? 'Pick a game' : d.t === 'story' ? `${c.naughty.length} naughty, ${c.nice.length} nice` : d.t === 'verdict' ? (state.tally[d.n]?.v === 'naughty' ? 'Naughty list' : 'Nice list') : STORIES[0].title) : plain(s ? s.name : d.t === 'end' ? 'Final scores' : SUSPECTS[0].name);
     $('taps').style.setProperty('--c', n < 7 ? Math.max(n, 4) : Math.min(8, Math.ceil(n / 2)));
-    $('taps').innerHTML = n ? state.players.map(p => tile(p, 'button', `type="button" ${w ? '' : 'disabled'} aria-label="${esc(p.name)}, ${pts(total(p.id))}"`)).join('') : '<p class="none">Nobody has joined yet</p>';
+    $('taps').innerHTML = n ? state.players.map(p => tile(p, 'button', `type="button" ${w || d.t === 'story' ? '' : 'disabled'} aria-label="${esc(p.name)}, ${pts(total(p.id))}"`)).join('') : '<p class="none">Nobody has joined yet</p>';
     const tvOn = Date.now() - tvSeen < 32000 ? 'The TV is connected.' : 'The TV isn’t connected. Open the link on it and enter TV.';
-    $('calls').innerHTML = d.t === 'clue' && b.length ? `<div class="first">${pic({ id: b[0].id, name: nameOf(b[0].id) })}<div><h2>${esc(nameOf(b[0].id))}</h2><p>${state.turn ? 'is up next' : 'buzzed first'}</p></div><div class="row"><button type="button" class="btn alt" id="right">Right, +${w}</button><button type="button" class="btn" id="wrong">Wrong</button></div></div>${b.length > 1 ? `<ol class="queue">${b.slice(1, 5).map((x, i) => `<li>${nth(i + 2)}: ${esc(nameOf(x.id))}${state.turn ? '' : ', ' + later(x)}</li>`).join('')}${b.length > 5 ? `<li>and ${b.length - 5} more</li>` : ''}</ol>` : ''}`
-      : `<p class="wait">${d.t === 'clue' ? `Waiting for a buzz<small>Worth ${pts(w)}. You can also tap a face to give points.</small>` : d.t === 'answer' ? `${Object.keys(state.won[d.n] || {}).length ? 'Points given' : 'Nobody got it yet'}<small>Tap a face to give or take back points.</small>` : d.t === 'end' ? 'Good game' : `${n ? n + ' joined' : 'Waiting for players'}<small>${tvOn}</small>`}</p>`;
-    $('back').disabled = !state.at; $('mid').hidden = !(d.t === 'answer' || (d.t === 'clue' && !full)); $('mid').textContent = d.t === 'clue' ? 'Show answer' : state.proof ? 'Hide proof' : 'See proof';
+    $('calls').innerHTML = buzzes(d) && b.length ? `<div class="first">${pic({ id: b[0].id, name: nameOf(b[0].id) })}<div><h2>${esc(nameOf(b[0].id))}</h2><p>${state.turn ? 'is up next' : 'buzzed first'}</p></div><div class="row"><button type="button" class="btn alt" id="right">Right, +${w}</button><button type="button" class="btn" id="wrong">Wrong</button></div></div>${b.length > 1 ? `<ol class="queue">${b.slice(1, 5).map((x, i) => `<li>${nth(i + 2)}: ${esc(nameOf(x.id))}${state.turn ? '' : ', ' + later(x)}</li>`).join('')}${b.length > 5 ? `<li>and ${b.length - 5} more</li>` : ''}</ol>` : ''}`
+      : d.t === 'cover' ? `<div class="picks">${Object.entries(GAMES).map(([g, name]) => { const k = state.books[g], x = k && DECKS[g][k.at]; return `<button type="button" data-game="${g}" class="${g}">${name}<small>${!x || !k.at ? (g === 'crimes' ? 'Buzz in to guess the character' : g === 'list' ? 'Vote on true stories' : state.reel.length ? 'Guess the movie. ' + pts(state.reel.length).replace('point', 'picture') + ' ready' : 'Guess the movie. Add pictures first') : x.t === 'end' ? 'Finished. Tap to see the scores' : g === 'movies' ? 'Keep playing from movie ' + Math.ceil(k.at / 2) : g === 'crimes' ? 'Keep playing from suspect ' + (x.n + 1) : 'Keep playing from story ' + (x.n + 1)}</small></button>`; }).join('')}</div><p class="wait"><small>${n ? n + ' joined. ' : ''}${tvOn}</small></p>`
+      : d.t === 'story' && state.tie ? `<div class="first tiebreak"><div><h2>It’s a tie</h2><p>You decide</p></div><div class="row"><button type="button" class="btn" data-pick="naughty">Naughty</button><button type="button" class="btn alt" data-pick="nice">Nice</button></div></div>`
+      : d.t === 'story' ? `<p class="wait">${c.naughty.length + c.nice.length} of ${n} voted<small>${(l => !n ? 'Nobody has joined yet.' : !l.length ? 'Everybody’s in.' : l.length > 5 ? '' : 'Still waiting on ' + list(l) + '.')(state.players.filter(p => !state.votes[p.id]).map(p => esc(p.name)))} Tap a face to vote for someone with no phone.</small></p>`
+      : d.t === 'verdict' ? `<p class="wait">${Object.keys(state.won[d.n] || {}).length ? 'Points given' : 'Nobody got the point'}<small>Tap a face to give or take back a point.</small></p>`
+      : `<p class="wait">${buzzes(d) ? `Waiting for a buzz<small>${d.t === 'pic' && Date.now() - tvSeen < 32000 && !tvHave.includes(d.n) ? 'Sending the picture to the TV.' : `Worth ${pts(w)}. You can also tap a face to give ${d.t === 'pic' ? 'the point' : 'points'}.`}</small>` : d.t === 'answer' || d.t === 'film' ? `${Object.keys(state.won[d.n] || {}).length ? 'Points given' : 'Nobody got it yet'}<small>Tap a face to give or take back points.</small>` : d.t === 'end' ? 'Good game' : `${n ? n + ' joined' : 'Waiting for players'}<small>${tvOn}</small>`}</p>`;
+    app.querySelector('.host').classList.toggle('lobby', d.t === 'cover'); $('back').parentElement.hidden = d.t === 'cover'; $('back').textContent = state.at ? 'Back' : 'Games'; $('mid').hidden = !(d.t === 'answer' || (d.t === 'rules3' && state.reel.length) || d.t === 'end' || (d.t === 'clue' && !full)); $('mid').textContent = d.t === 'rules3' ? 'Pictures' : d.t === 'end' ? 'Pick a game' : d.t === 'clue' ? 'Show answer' : state.proof ? 'Hide proof' : 'See proof';
     $('next').style.gridColumn = $('mid').hidden ? 'span 2' : ''; if (d.t !== 'end' && armed === 'new') armed = '';
-    $('next').textContent = { cover: 'Start', rules: 'First suspect', clue: full ? 'Show answer' : 'Next charge', answer: d.n === SUSPECTS.length - 1 ? 'Final scores' : 'Next suspect', end: armed === 'new' ? 'Erase scores and restart?' : 'New game' }[d.t];
-    people_(); app.querySelector('.taken')?.remove(); if (away) { const o = document.createElement('div'); o.className = 'cover-all taken'; o.innerHTML = '<h1>Someone else is hosting now</h1><p>Jack signed in on another device.</p><button type="button" class="btn">Host from here instead</button>'; o.querySelector('button').onclick = () => { away = false; commit(); }; app.append(o); }
+    $('next').disabled = state.tie; $('next').textContent = { cover: '', rules: 'First suspect', rules2: 'First story', rules3: state.reel.length ? 'First picture' : 'Add pictures', pic: 'Show answer', film: state.at === deck().length - 2 ? 'Final scores' : 'Next picture', story: 'Count the votes', verdict: d.n === STORIES.length - 1 ? 'Final scores' : 'Next story', clue: full ? 'Show answer' : 'Next charge', answer: d.n === SUSPECTS.length - 1 ? 'Final scores' : 'Next suspect', end: armed === 'new' ? 'Erase scores and restart?' : 'New game' }[d.t];
+    people_(); album_(); app.querySelector('.taken')?.remove(); if (away) { const o = document.createElement('div'); o.className = 'cover-all taken'; o.innerHTML = '<h1>Someone else is hosting now</h1><p>Jack signed in on another device.</p><button type="button" class="btn">Host from here instead</button>'; o.querySelector('button').onclick = () => { away = false; commit(); }; app.append(o); }
   }
   function people_() { // the Players page
     const top = app.querySelector('.panel')?.scrollTop || 0; app.querySelector('.panel')?.remove(); if (!panel) return;
     const el = document.createElement('div'), rest = PLAYERS.filter(p => !state.players.some(x => known(x.name) === p)); el.className = 'panel';
     el.innerHTML = `<div><h2>Players</h2>${state.players.length ? `<ul>${state.players.map(p => `<li>${pic(p)}<span>${esc(p.name)}<small>${p.phone ? 'On their phone' : 'No phone'}</small></span><button type="button" data-out="${p.id}">Remove</button></li>`).join('')}</ul>` : '<p>Nobody has joined yet.</p>'}
       ${rest.length ? `<h3>Playing without a phone</h3><p>Tap a name to put them on the scoreboard.</p><div class="row">${rest.map(p => `<button type="button" class="add" data-add="${p}">${p}</button>`).join('')}</div>` : ''}
-      <div class="row"><button type="button" class="btn" data-do="close">Done</button><button type="button" class="btn alt" data-do="new">${armed === 'panel-new' ? 'Tap again to erase scores' : 'Restart the game'}</button><button type="button" class="btn alt" data-do="clear">${armed === 'clear' ? 'Tap again to remove everyone' : 'Remove everyone'}</button></div><p><button type="button" class="btn plain" data-do="leave">Not Jack?</button></p></div>`;
+      <div class="row"><button type="button" class="btn" data-do="close">Done</button>${state.game ? '<button type="button" class="btn alt" data-do="switch">Switch games</button>' : ''}<button type="button" class="btn alt" data-do="album">Movie pictures</button><button type="button" class="btn alt" data-do="new">${armed === 'panel-new' ? 'Tap again to erase scores' : state.game ? 'Restart this game' : 'Erase all scores'}</button><button type="button" class="btn alt" data-do="clear">${armed === 'clear' ? 'Tap again to remove everyone' : 'Remove everyone'}</button></div><p><button type="button" class="btn plain" data-do="leave">Not Jack?</button></p></div>`;
     el.onclick = async e => {
       const t = e.target.closest('button')?.dataset; if (!t) return;
       if (t.out) { remove(t.out); commit(); } else if (t.add) { const id = await idFor(t.add); if (!state.players.some(p => p.id === id)) { state.players.push({ id, name: t.add, phone: 0 }); state.players.sort((a, b) => PLAYERS.indexOf(a.name) - PLAYERS.indexOf(b.name)); } commit(); }
-      else if (t.do === 'close') { panel = false; armed = ''; draw(); } else if (t.do === 'leave') leave();
+      else if (t.do === 'close') { panel = false; armed = ''; draw(); } else if (t.do === 'album') { panel = false; album = true; armed = ''; draw(); } else if (t.do === 'leave') leave(); else if (t.do === 'switch') { panel = false; play(''); }
       else if (t.do === 'new') { if (armed !== 'panel-new') { armed = 'panel-new'; return draw(); } armed = ''; panel = false; newGame(); }
-      else if (t.do === 'clear') { if (armed !== 'clear') { armed = 'clear'; return draw(); } armed = ''; state.players.map(p => p.id).forEach(remove); state.won = {}; commit(); }
+      else if (t.do === 'clear') { if (armed !== 'clear') { armed = 'clear'; return draw(); } armed = ''; state.players.map(p => p.id).forEach(remove); state.won = {}; state.books = {}; if (state.game) state.tally = {}; commit(); }
     };
     app.append(el); el.scrollTop = top;
   }
+  /* ---------- The movie pictures page. Pictures stay on this phone, and the TV gets them during the game. */
+  let typed = '';
+  function album_() {
+    const old = app.querySelector('.album'); if (!album) return void old?.remove(); const sig = JSON.stringify([state.reel.map(x => x.k), oops, adding && adding.busy]); if (old && old.dataset.sig === sig) return;
+    const top = old?.scrollTop || 0; old?.remove(); const el = document.createElement('div'), have = new Set(state.reel.map(x => x.title)), left = MOVIES.filter(m => !have.has(m.title)), busy = adding && adding.busy; el.className = 'panel album'; el.dataset.sig = sig;
+    el.innerHTML = `<div><h2>Movie pictures</h2><p>Save pictures to your phone first, then add them here. Pick ones with none of the main characters in them. The answer shows up on your screen, not the TV.</p>${oops ? `<p class="oops" role="alert">${esc(oops)}</p>` : ''}
+      ${state.reel.length ? `<h3>Ready to play: ${state.reel.length}</h3>${state.reel.length > 1 ? '<p>They play in this order. Use the arrows to go from easiest to hardest.</p>' : ''}<ul>${state.reel.map((x, i) => `<li class="shot"><b>${i + 1}</b><img src="${shots.get(x.k)}" alt=""><span>${esc(x.title)}<button type="button" data-drop="${x.k}" aria-label="Remove ${esc(x.title)}">Remove</button></span>${[[-1, 'up', 'M4 15l8-8 8 8'], [1, 'down', 'M4 9l8 8 8-8']].map(([m, w, p]) => `<button type="button" class="arrow" data-i="${i}" data-move="${m}" aria-label="Move ${esc(x.title)} ${w}" ${state.reel[i + m] ? '' : 'disabled'}><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="4"><path d="${p}"/></svg></button>`).join('')}</li>`).join('')}</ul><div class="row"><button type="button" class="btn" data-do="done">Done</button></div>` : ''}
+      ${left.length ? `<h3>Movies you can use</h3><ul>${left.map(m => `<li><span>${m.title}<small>Look for: ${m.look[0].toLowerCase() + m.look.slice(1)}</small></span><button type="button" class="plus" data-m="${MOVIES.indexOf(m)}" ${busy ? 'disabled' : ''} aria-label="Add a picture for ${m.title}">${busy && adding.title === m.title ? 'Adding' : 'Add'}</button></li>`).join('')}</ul>` : ''}
+      <h3>A different movie</h3><form class="row"><input type="text" id="other" maxlength="40" autocomplete="off" aria-label="Movie name" placeholder="Movie name" value="${esc(typed)}"><button class="btn alt" ${busy ? 'disabled' : ''}>Add picture</button></form>
+      <div class="row"><button type="button" class="btn${state.reel.length ? '' : ' alt'}" data-do="done">${state.reel.length ? 'Done' : 'Not now'}</button></div></div>`;
+    const ask = (title, year) => { oops = ''; adding = { title, year }; $('shot').value = ''; $('shot').click(); };
+    el.oninput = e => { typed = e.target.value; };
+    el.querySelector('form').onsubmit = e => { e.preventDefault(); const t = typed.trim().replace(/\s+/g, ' '); if (!t) return $('other').focus(); ask(t, ''); };
+    el.onclick = e => {
+      const t = e.target.closest('button')?.dataset; if (!t) return;
+      if (t.m) { const m = MOVIES[t.m]; ask(m.title, m.year); }
+      else if (t.drop) { shelf = shelf.filter(x => x.k !== t.drop); shotBox.drop(t.drop); inOrder(); }
+      else if (t.move) { const i = +t.i, j = i + +t.move; if (shelf[i] && shelf[j]) { [shelf[i], shelf[j]] = [shelf[j], shelf[i]]; inOrder(); app.querySelector(`.album [data-i="${j}"][data-move="${t.move}"]`)?.focus({ preventScroll: true }); } }
+      else if (t.do === 'done') { album = false; oops = ''; draw(); }
+    };
+    app.append(el); el.scrollTop = top;
+  }
+  async function addShot(e) {
+    const f = e.target.files[0]; if (!f || !adding) return; const { title, year } = adding; adding.busy = true; draw();
+    try {
+      const url = await shrink(f), x = { k: rand(), title, year, url, o: Date.now() }; if (title === typed.trim().replace(/\s+/g, ' ')) typed = '';
+      const old = shelf.findIndex(y => y.title === title); if (old >= 0) { shotBox.drop(shelf[old].k); shelf[old] = x; } else slot(x); try { await shotBox.put(x); } catch { oops = 'That picture is in the game, but your phone won’t keep it if you close this page.'; }
+      adding = null; inOrder();
+    } catch { adding = null; oops = 'That picture didn’t open. Try another one.'; draw(); }
+  }
+
   const early = new Map(); let start = setTimeout(begin, 6000), quick = null;
-  net = new Net(['state', 'p/+', 'b/+', 's/+', 'bye/+', 'tv'], (t, v) => {
+  net = new Net(['state', 'p/+', 'b/+', 'v/+', 's/+', 'bye/+', 'tv'], (t, v) => {
     const [kind, id] = t.split('/');
     if (t === 'state') { if (!v) return; if (!ready) { if (!remote || v.seq > remote.seq) remote = v; return; } if (v.host !== TAB && v.seq >= state.seq) { state = v; away = true; draw(); } }
-    else if (t === 'tv') { const was = Date.now() - tvSeen < 32000; tvSeen = Date.now(); if (!was) draw(); }
+    else if (t === 'tv') { const was = Date.now() - tvSeen < 32000; tvSeen = Date.now(); tvHave = (v && v.have) || []; if (!was || slide().t === 'pic') draw(); feed(); }
     else if (kind === 'p') { if (!ready) early.set(id, v); else if (!away) joined(id, v); }
     else if (kind === 's') { if (ready && !away && v) net.whisper('r/' + id, { t0: v.t0, h: Date.now(), host: TAB }); }
     else if (kind === 'bye') { if (ready && !away && v && people.get(id)?.t === v.t) { remove(id); commit(); } }
+    else if (kind === 'v') { if (ready && !away) voted(id, v); }
     else if (kind === 'b') { if (ready && !away) buzzed(id, v); }
   }, up => { status(up); if (up && !ready && !quick) quick = setTimeout(() => { clearTimeout(start); begin(); }, 1600); });
-  clearInterval(tick); tick = setInterval(() => ready && ['cover', 'rules'].includes(slide().t) && !panel && draw(), 8000);
+  clearInterval(tick); tick = setInterval(() => ready && ['cover', 'rules', 'rules2', 'rules3'].includes(slide().t) && !panel && !album && draw(), 8000);
 }
 
 /* ---------- Start ---------- */
