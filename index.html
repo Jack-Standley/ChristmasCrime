@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F2B25">
 <meta name="robots" content="noindex">
+<meta name="build" content="4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Zilla+Slab:ital,wght@0,500;0,700;1,500&display=swap">
@@ -27,6 +28,8 @@ svg{display:block;max-width:100%}
 @media(hover:hover){.btn:hover{filter:brightness(1.12)}}
 .btn:disabled{opacity:.5}
 #offline{position:fixed;z-index:50;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--gold);color:var(--ink);font-weight:700;padding:8px 16px;white-space:nowrap}
+
+#notice{position:fixed;z-index:40;left:0;right:0;top:0;margin:0 auto;width:fit-content;max-width:min(94vw,60em);background:var(--gold);color:var(--ink);font-weight:700;font-size:max(15px,1.7vw);line-height:1.2;text-align:center;padding:calc(8px + env(safe-area-inset-top)) 18px 9px}
 
 /* Sign in and photo */
 .gate{height:100%;overflow:auto;display:grid;align-content:center;justify-items:center;gap:clamp(16px,3vh,30px);padding:24px;text-align:center}
@@ -242,6 +245,7 @@ svg{display:block;max-width:100%}
 <p id="offline" role="status" hidden>Reconnecting…</p>
 <script>
 {
+const BUILD = 4;
 // Who each suspect is, their charges, the proof for each charge, and their drawings.
 const ART = {
  "cover": "<svg viewBox=\"0 0 760 820\" role=\"img\" aria-label=\"A pair of handcuffs made from two Christmas wreaths joined by a gold chain\">\n<circle cx=\"215\" cy=\"255\" r=\"160\" fill=\"none\" stroke=\"#2C6B4F\" stroke-width=\"46\"/>\n<circle cx=\"215\" cy=\"255\" r=\"160\" fill=\"none\" stroke=\"#3F8F67\" stroke-width=\"78\" stroke-dasharray=\"9 15\"/>\n<circle cx=\"215\" cy=\"255\" r=\"160\" fill=\"none\" stroke=\"#6DB588\" stroke-width=\"40\" stroke-dasharray=\"6 26\"/>\n<circle cx=\"535\" cy=\"565\" r=\"160\" fill=\"none\" stroke=\"#2C6B4F\" stroke-width=\"46\"/>\n<circle cx=\"535\" cy=\"565\" r=\"160\" fill=\"none\" stroke=\"#3F8F67\" stroke-width=\"78\" stroke-dasharray=\"9 15\"/>\n<circle cx=\"535\" cy=\"565\" r=\"160\" fill=\"none\" stroke=\"#6DB588\" stroke-width=\"40\" stroke-dasharray=\"6 26\"/>\n<g fill=\"none\" stroke=\"#F2BC45\" stroke-width=\"11\">\n<ellipse cx=\"350\" cy=\"386\" rx=\"27\" ry=\"15\" transform=\"rotate(44 350 386)\"/>\n<ellipse cx=\"375\" cy=\"410\" rx=\"27\" ry=\"15\" transform=\"rotate(44 375 410)\"/>\n<ellipse cx=\"400\" cy=\"434\" rx=\"27\" ry=\"15\" transform=\"rotate(44 400 434)\"/>\n</g>\n<rect x=\"288\" y=\"336\" width=\"76\" height=\"52\" rx=\"10\" fill=\"#F2BC45\" transform=\"rotate(44 326 362)\"/>\n<circle cx=\"326\" cy=\"362\" r=\"9\" fill=\"#0F2B25\"/>\n<rect x=\"386\" y=\"432\" width=\"76\" height=\"52\" rx=\"10\" fill=\"#F2BC45\" transform=\"rotate(44 424 458)\"/>\n<circle cx=\"424\" cy=\"458\" r=\"9\" fill=\"#0F2B25\"/>\n<g fill=\"#D8283F\">\n<circle cx=\"78\" cy=\"196\" r=\"15\"/><circle cx=\"60\" cy=\"222\" r=\"15\"/><circle cx=\"92\" cy=\"226\" r=\"15\"/>\n<circle cx=\"356\" cy=\"190\" r=\"15\"/><circle cx=\"374\" cy=\"216\" r=\"15\"/>\n<circle cx=\"150\" cy=\"394\" r=\"15\"/><circle cx=\"178\" cy=\"410\" r=\"15\"/>\n<circle cx=\"676\" cy=\"500\" r=\"15\"/><circle cx=\"694\" cy=\"526\" r=\"15\"/><circle cx=\"662\" cy=\"530\" r=\"15\"/>\n<circle cx=\"392\" cy=\"622\" r=\"15\"/><circle cx=\"376\" cy=\"596\" r=\"15\"/>\n<circle cx=\"560\" cy=\"404\" r=\"15\"/><circle cx=\"588\" cy=\"414\" r=\"15\"/>\n</g>\n<g>\n<path d=\"M215 96 C150 30 88 40 92 92 C96 142 160 140 215 96 Z\" fill=\"#D8283F\"/>\n<path d=\"M215 96 C280 30 342 40 338 92 C334 142 270 140 215 96 Z\" fill=\"#D8283F\"/>\n<path d=\"M208 104 L160 196 L196 186 L214 216 L226 108 Z\" fill=\"#A5162C\"/>\n<path d=\"M222 104 L270 196 L234 186 L216 216 L206 108 Z\" fill=\"#BD1E35\"/>\n<circle cx=\"215\" cy=\"98\" r=\"24\" fill=\"#FF5A6B\"/>\n</g>\n<g>\n<path d=\"M535 724 C470 658 408 668 412 720 C416 770 480 768 535 724 Z\" fill=\"#D8283F\"/>\n<path d=\"M535 724 C600 658 662 668 658 720 C654 770 590 768 535 724 Z\" fill=\"#D8283F\"/>\n<path d=\"M528 732 L490 812 L520 800 L536 818 L546 736 Z\" fill=\"#A5162C\"/>\n<path d=\"M542 732 L580 812 L550 800 L534 818 L526 736 Z\" fill=\"#BD1E35\"/>\n<circle cx=\"535\" cy=\"726\" r=\"24\" fill=\"#FF5A6B\"/>\n</g>\n</svg>",
@@ -575,11 +579,12 @@ const MOVIES = [
 ].map(([title, year, look]) => ({ title, year, look }));
 
 /* ---------- Live sync ----------
-   Every device talks through three free public message relays at once (MQTT over a secure WebSocket),
+   Every device talks through five free public message relays at once (MQTT over a secure WebSocket),
    so the game keeps going as long as one is up. Messages are scrambled with a key before they leave the device.
    The latest message on each topic is kept, so anyone who joins late or reloads catches up right away. */
-const RELAYS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt'];
+const RELAYS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://test.mosquitto.org:8081/mqtt', 'wss://public:public@public.cloud.shiftr.io'];
 const ROOM = 'xgn-41c8e7a05b9d43f2';
+const OLD_ROOM = 'xmw-7d1f0c94b2a64e83'; // where the first, one-game version of this page meets. Only listened to, to spot a phone that still has it open
 const SECRET = 'christmas-most-wanted/9f27c1ab-5e0d-4b7a-8d53-61f0c2b9e744';
 const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const relays = local && new URLSearchParams(location.search).get('relay') ? new URLSearchParams(location.search).get('relay').split(',') : RELAYS;
@@ -611,10 +616,11 @@ class Relay {
   constructor(url, net) { this.url = url; this.net = net; this.up = false; this.wait = 500; this.open(); }
   open() {
     clearTimeout(this.timer); clearInterval(this.beat);
-    let ws; try { ws = new WebSocket(this.url, 'mqtt'); } catch { return this.later(); }
+    const [, user, pass] = /\/\/(\w+):(\w+)@/.exec(this.url) || [], sign = user ? [...str(user), ...str(pass)] : [];
+    let ws; try { ws = new WebSocket(this.url.replace(/\/\/\w+:\w+@/, '//'), 'mqtt'); } catch { return this.later(); }
     this.ws = ws; ws.binaryType = 'arraybuffer'; this.buf = new Uint8Array(0);
     const slow = setTimeout(() => ws.close(), 9000);
-    ws.onopen = () => ws.send(packet(0x10, [...str('MQTT'), 4, 2, 0, 45, ...str('xmw' + Math.random().toString(36).slice(2, 14))]));
+    ws.onopen = () => ws.send(packet(0x10, [...str('MQTT'), 4, user ? 0xC2 : 2, 0, 45, ...str('xmw' + Math.random().toString(36).slice(2, 14)), ...sign]));
     ws.onmessage = e => {
       const more = new Uint8Array(e.data), all = new Uint8Array(this.buf.length + more.length);
       all.set(this.buf); all.set(more, this.buf.length); this.buf = all;
@@ -653,7 +659,7 @@ class Relay {
 /* Net keeps the latest message this device has said on each topic and says it again whenever a relay reconnects. */
 class Net {
   constructor(topics, onMessage, onStatus) {
-    this.topics = topics.map(t => ROOM + '/' + t); this.onMessage = onMessage; this.onStatus = onStatus; this.mine = new Map();
+    this.topics = topics.map(t => t.startsWith('old/') ? OLD_ROOM + t.slice(3) : ROOM + '/' + t); this.onMessage = onMessage; this.onStatus = onStatus; this.mine = new Map();
     this.relays = relays.map(u => new Relay(u, this));
     const wake = () => { if (document.visibilityState !== 'visible') return; for (const r of this.relays) if (r.up) r.ping(3000); else { r.wait = 500; if (!r.ws) r.open(); } };
     document.addEventListener('visibilitychange', wake); addEventListener('online', wake); addEventListener('pageshow', wake);
@@ -662,7 +668,7 @@ class Net {
   joined(r) { for (const [t, b] of this.mine) r.send(t, b); this.changed(); }
   changed() { this.onStatus(this.up); }
   async heard(topic, bytes) {
-    if (!topic.startsWith(ROOM + '/')) return; const t = topic.slice(ROOM.length + 1);
+    const t = topic.startsWith(ROOM + '/') ? topic.slice(ROOM.length + 1) : topic.startsWith(OLD_ROOM + '/') ? 'old' + topic.slice(OLD_ROOM.length) : ''; if (!t) return;
     if (!bytes.length) return this.onMessage(t, null);
     let v; try { v = await unseal(bytes); } catch { return; }
     this.onMessage(t, v);
@@ -770,6 +776,7 @@ const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and 
 const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 const known = name => PLAYERS.find(p => p.toLowerCase() === name.toLowerCase());
 const LINK = location.origin + location.pathname.replace(/index\.html$/, '').replace(/\.html$/, /github\.io$/.test(location.hostname) ? '' : '.html');
+const FRESH = LINK + '?v=' + BUILD; // the code always opens this version, never a saved copy of an older one
 const SHORT = LINK.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 /* Every slide of every game, in order. '' is the start screen, where Jack picks a game. k = how many charges are uncovered. */
@@ -811,7 +818,7 @@ function pic(p) {
 /* ---------- Slides (the same ones on the TV and on Jack's screen) ---------- */
 const lines = [1, 2, 3, 4, 5, 6, 7].map(f => `<rect x="-3000" y="${948 - 115 * f}" width="7000" height="4" fill="#AFC4B1"/><text x="622" y="${940 - 115 * f}" font-family="Zilla Slab,Georgia,serif" font-weight="700" font-size="34" fill="#3F5F55">${f} ft</text>`).join('');
 const DRAW = {
-  cover: () => { const code = qr(LINK); return `<div><h1>Christmas Game Night</h1><p>${code ? 'Scan the code with your phone, or go to' : 'To play, go to this link on your phone:'}<b>${esc(SHORT)}</b></p></div><div class="side">${code || `<div class="wreath">${ART.cover}</div>`}</div>`; },
+  cover: () => { const code = qr(FRESH); return `<div><h1>Christmas Game Night</h1><p>${code ? 'Scan the code with your phone, or go to' : 'To play, go to this link on your phone:'}<b>${esc(SHORT)}</b></p></div><div class="side">${code || `<div class="wreath">${ART.cover}</div>`}</div>`; },
   rules: () => `<h2>How to play</h2><p>Every charge starts blacked out, and each slide uncovers one more. Hit your button as soon as you know who did it.</p>
     <div class="steps"><div><p class="big">Buzz in</p>The first one to hit the button gets to answer</div><div><p class="big">1 point</p>For naming the right suspect</div><div><p class="big">+1 each</p>For every charge still blacked out</div></div>`,
   clue: (d, prev) => {
@@ -877,8 +884,27 @@ function tile(p, tag, extra = '') {
 let lock = null; const stayAwake = async () => { try { if (document.visibilityState === 'visible') lock = await navigator.wakeLock?.request('screen'); } catch {} };
 document.addEventListener('visibilitychange', () => role && stayAwake());
 let offTimer; const status = up => { clearTimeout(offTimer); if (up) $('offline').hidden = true; else offTimer = setTimeout(() => { $('offline').hidden = false; }, 3500); };
-function leave(note) { net?.stop(); net = null; role = ''; live = false; me = null; people.clear(); state = fresh(); clearTimeout(offTimer); clearInterval(tick); $('offline').hidden = true; store.del('role'); gate(note); }
+function leave(note) { net?.stop(); net = null; role = ''; live = false; me = null; people.clear(); state = fresh(); clearTimeout(offTimer); clearInterval(tick); $('offline').hidden = true; notice(''); store.del('role'); gate(note); }
 let tick;
+
+/* ---------- Keeping everyone on the same version ----------
+   A page that was left open, or saved by the browser, can be older than the website. Look for a newer one and switch to it. */
+let looked = 0;
+async function newest(gap = 60000) {
+  if (Date.now() - looked < gap) return; looked = Date.now();
+  try {
+    const html = await (await fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' })).text(), b = +(/<meta name="build" content="(\d+)">/.exec(html) || [])[1];
+    if (!(b > BUILD) || sessionStorage.getItem('xmw-went') === String(b)) return; sessionStorage.setItem('xmw-went', String(b));
+    const q = new URLSearchParams(location.search); q.set('v', b); location.replace(location.pathname + '?' + q);
+  } catch {}
+}
+document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && newest());
+/* Phones that still have the first version open can't join this one, so say whose they are */
+const behind = { names: {}, at: {} }; PLAYERS.forEach(async n => { behind.names[await idFor(n)] = n; });
+function spotOld(t, v) { const [, kind, id] = t.split('/'); if (kind === 'p') { if (v && v.name) behind.names[id] = String(v.name).slice(0, 12); } else if (kind === 's' && v) behind.at[id] = Date.now(); }
+const oldPhones = () => Object.keys(behind.at).filter(id => Date.now() - behind.at[id] < 40000).map(id => behind.names[id] || 'Someone');
+function notice(text) { let el = $('notice'); if (!text) return void el?.remove(); if (!el) { el = document.createElement('p'); el.id = 'notice'; el.setAttribute('role', 'status'); document.body.append(el); } if (el.textContent !== text) el.textContent = text; }
+const oldNote = () => { const l = oldPhones(); return l.length ? `${list(l.map(n => n + '’s phone'))} ${l.length > 1 ? 'have' : 'has'} the old version open. Scan the code on the TV to join.` : ''; };
 
 /* ---------- Enter your name ---------- */
 function gate(note) {
@@ -889,7 +915,7 @@ function gate(note) {
     wakeSound(); const low = name.toLowerCase();
     if (low === 'jack') return enter({ role: 'host' });
     if (low === 'tv') return enter({ role: 'tv' });
-    const k = known(name); if (k) return enter({ role: 'player', name: k, icon: '' });
+    store.del('me'); const k = known(name); if (k) return enter({ role: 'player', name: k, icon: '' });
     photo(name[0].toUpperCase() + name.slice(1));
   };
 }
@@ -938,11 +964,15 @@ const newer = s => s && typeof s.seq === 'number' && Array.isArray(s.players) &&
 function tv() {
   app.innerHTML = `<main class="tv"><div class="stage" id="stage"></div><div class="tvbar"><div class="now" id="now"></div><div class="tiles" id="tiles"></div></div><button type="button" class="full" id="full"></button></main>`;
   watchStage();
+  let hostAt = 0; const born = Date.now(), hosting = () => Date.now() - hostAt < 22000;
   const draw = () => {
+    /* Everyone who has signed in shows up right away, even before Jack does */
+    const extra = [...people.values()].filter(p => !state.players.some(x => x.id === p.id) && p.t > ((state.gone || {})[p.id] || 0)), all = [...state.players, ...extra];
     drawStage(); const d = slide(), w = worth(d), n = state.players.length;
-    $('tiles').style.setProperty('--n', Math.max(1, n));
-    $('tiles').innerHTML = n ? state.players.map(p => tile(p, 'div')).join('') : `<p class="none">${live ? 'Nobody has joined yet' : 'Waiting for Jack to sign in'}</p>`;
-    const voted = state.players.filter(p => state.votes[p.id]).length; $('now').innerHTML = d.t === 'story' ? `Votes in<b>${voted} of ${n}</b>` : d.t === 'verdict' ? 'Points<b>+1 each</b>' : w ? `Worth<b>${pts(w)}</b>` : d.t === 'end' ? '<b>Final scores</b>' : n ? (!state.game && state.players.some(p => total(p.id)) ? 'All games<b>so far</b>' : `Joined<b>${n}</b>`) : '';
+    notice(oldNote() || (!hosting() && Date.now() - born > 3500 ? 'Waiting for Jack. He signs in as the host on his phone, not on the TV.' : ''));
+    $('tiles').style.setProperty('--n', Math.max(1, all.length));
+    $('tiles').innerHTML = all.length ? all.map(p => tile(p, 'div')).join('') : `<p class="none">${live ? 'Nobody has joined yet' : 'Waiting for Jack to sign in'}</p>`;
+    const voted = state.players.filter(p => state.votes[p.id]).length; $('now').innerHTML = d.t === 'story' ? `Votes in<b>${voted} of ${n}</b>` : d.t === 'verdict' ? 'Points<b>+1 each</b>' : w ? `Worth<b>${pts(w)}</b>` : d.t === 'end' ? '<b>Final scores</b>' : all.length ? (!state.game && state.players.some(p => total(p.id)) ? 'All games<b>so far</b>' : `Joined<b>${all.length}</b>`) : '';
     const f = document.fullscreenEnabled && !document.fullscreenElement; $('full').hidden = !(d.t === 'cover' || f) || (d.t !== 'cover' && document.body.classList.contains('idle')); $('full').textContent = f ? 'Full screen' : 'Not the TV?';
   };
   $('full').onclick = () => { if (document.fullscreenEnabled && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else leave(); };
@@ -951,11 +981,12 @@ function tv() {
   onkeydown = e => { if (role === 'tv' && (e.key === 'f' || e.key === 'F')) $('full').click(); }; onpointerdown = wakeSound;
   let boss = '';
   const lacking = () => (state.reel || []).filter(x => !shots.has(x.k)).map(x => x.k).join(); let asked = '';
-  net = new Net(['state', 'p/+', 'b/+', 'm/+'], (t, v) => {
-    const id = t.slice(2);
-    if (t === 'state') { if (!newer(v)) return; const had = state.round === v.round && (state.buzz.length || hold), was = [state.game, state.at, state.tie].join(); state = v; const now = slide(); if (now.t === 'verdict' && was !== [v.game, v.at, v.tie].join()) tune((v.tally[now.n] || {}).v === 'naughty' ? [[220, 0], [165, .2]] : [[523, 0], [659, .12], [784, .24]]); live = true; if (state.buzz.length && !had) buzzSound(); hold = false; const need = lacking(); if (v.host !== boss || (need && need !== asked)) { boss = v.host; asked = need; hello(); } for (const k of shots.keys()) if (!(v.reel || []).some(x => x.k === k)) shots.delete(k); }
+  net = new Net(['state', 'p/+', 'b/+', 'm/+', 'here', 'old/p/+', 'old/s/+'], (t, v) => {
+    const id = t.slice(2); if (t.startsWith('old/')) { spotOld(t, v); return draw(); }
+    if (t === 'here') { hostAt = Date.now(); if (v && v.b > BUILD) newest(20000); return draw(); }
+    if (t === 'state') { if (v && Date.now() - v.seq < 8000) hostAt = Date.now(); if (!newer(v)) return; const had = state.round === v.round && (state.buzz.length || hold), was = [state.game, state.at, state.tie].join(); state = v; const now = slide(); if (now.t === 'verdict' && was !== [v.game, v.at, v.tie].join()) tune((v.tally[now.n] || {}).v === 'naughty' ? [[220, 0], [165, .2]] : [[523, 0], [659, .12], [784, .24]]); live = true; if (state.buzz.length && !had) buzzSound(); hold = false; const need = lacking(); if (v.host !== boss || (need && need !== asked)) { boss = v.host; asked = need; hello(); } for (const k of shots.keys()) if (!(v.reel || []).some(x => x.k === k)) shots.delete(k); }
     else if (t[0] === 'm') return piece(id, v);
-    else if (t[0] === 'p') { const p = tidy(v && { ...v, id }); if (p) people.set(id, p); shown = slide().t === 'end' ? '' : shown; }
+    else if (t[0] === 'p') { const p = tidy(v && { ...v, id }); if (p) people.set(id, p); else people.delete(id); shown = slide().t === 'end' ? '' : shown; }
     else if (t[0] === 'b') { if (!v || v.r !== state.round || state.buzz.length || hold || v.c <= (state.out[id] || 0) || !state.players.some(p => p.id === id)) return; hold = true; buzzSound(); setTimeout(() => { if (hold) { hold = false; draw(); } }, 4000); }
     draw();
   }, up => { status(up); if (up) hello(); });
@@ -965,7 +996,7 @@ function tv() {
     const p = parts[k] ||= []; p[v.i] = v.d; if (p.filter(x => x !== undefined).length < v.n) return;
     delete parts[k]; const url = p.join(''); if (!okShot(url)) return; shots.set(k, url); if (!lacking()) hello(); draw();
   };
-  const hello = () => net?.whisper('tv', { t: 1, have: [...shots.keys()] }); clearInterval(tick); tick = setInterval(hello, 12000); draw();
+  const hello = () => net?.whisper('tv', { t: 1, have: [...shots.keys()] }); clearInterval(tick); let beat = 0; tick = setInterval(() => { if (++beat % 3 === 0) hello(); draw(); }, 4000); draw();
 }
 
 /* ---------- Player: one big button ---------- */
@@ -973,15 +1004,15 @@ function player(who, id) {
   const rec = store.get('me'); me = { id, name: who.name, icon: who.icon || '', t: rec && rec.id === id ? rec.t : Date.now() }; store.set('me', { id, t: me.t });
   people.set(id, me);
   app.innerHTML = `<main class="me"><header>${pic(me)}<span>${esc(me.name)}</span><b class="score" id="score">0</b></header><div class="pad"><button type="button" class="buzzer off" id="buzzer"></button><div class="votes" id="votes" hidden><button type="button" class="naughty" data-v="naughty">Naughty</button><button type="button" class="nice" data-v="nice">Nice</button></div></div><footer><button type="button" class="btn plain" id="out">Not ${esc(me.name)}?</button></footer></main>`;
-  let sent = null, vote = null, times = [], hostId = '';
+  let sent = null, vote = null, times = [], hostId = '', hostAt = 0; const inGame = () => state.players.some(p => p.id === id);
   const clock = () => times.length ? times.reduce((a, b) => b.rtt < a.rtt ? b : a).off : null; // how far this phone's clock is from Jack's
   const sync = () => { for (let i = 0; i < 4; i++) setTimeout(() => net?.whisper('s/' + id, { t0: Date.now() }), i * 350); };
   const draw = () => {
     const b = $('buzzer'), d = slide(), q = state.buzz.findIndex(x => x.id === id), out = state.out[id] || 0, mine = sent && sent.r === state.round && sent.c > out, got = d.t === 'answer' || d.t === 'film' ? (state.won[d.n] || {})[id] : 0;
-    let cls = 'off', big, small = ''; const voting = live && d.t === 'story', my = voting ? (vote && vote.r === state.round && vote.c > ((state.votes[id] || {}).c || 0) ? vote.v : (state.votes[id] || {}).v) : '';
+    let cls = 'off', big, small = ''; const voting = live && inGame() && d.t === 'story', my = voting ? (vote && vote.r === state.round && vote.c > ((state.votes[id] || {}).c || 0) ? vote.v : (state.votes[id] || {}).v) : '';
     b.hidden = voting; $('votes').hidden = !voting; $('votes').className = 'votes' + (my ? ' done' : '') + (state.tie ? ' shut' : '');
     for (const x of $('votes').children) { const on = x.dataset.v === my; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); x.innerHTML = (x.dataset.v === 'nice' ? 'Nice' : 'Naughty') + (on ? `<small>${state.tie ? 'It’s a tie. Jack’s deciding' : 'Your vote'}</small>` : ''); }
-    if (!live) { big = 'Hang tight'; small = 'Waiting for Jack'; }
+    if (!live || !inGame()) { big = 'Hang tight'; small = Date.now() - hostAt < 22000 ? 'Getting you in' : 'Waiting for Jack'; }
     else if (buzzes(d) && q === 0) { cls = 'first'; big = state.turn ? 'You’re up!' : 'You’re first!'; small = d.t === 'pic' ? 'Say the movie' : 'Say who did it'; }
     else if (buzzes(d) && q > 0) { cls = 'sent'; big = nth(q + 1); small = nameOf(state.buzz[0].id) + (state.turn ? ' is up' : ' was first'); }
     else if (buzzes(d) && mine) { cls = 'sent'; big = 'Buzzed!'; }
@@ -1001,7 +1032,8 @@ function player(who, id) {
   b.oncontextmenu = e => e.preventDefault(); onkeydown = e => { if (role === 'player' && (e.key === ' ' || e.key === 'Enter') && !e.repeat && e.target.id !== 'out') { e.preventDefault(); press(); } };
   $('votes').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (!v || !live || state.tie || slide().t !== 'story') return; vote = { r: state.round, v, c: Math.max(vote && vote.r === state.round ? vote.c : 0, (state.votes[id] || {}).c || 0) + 1 }; net.say('v/' + id, vote); try { navigator.vibrate?.(40); } catch {} draw(); };
   $('out').onclick = () => { net.say('v/' + id, null); net.say('p/' + id, null); net.whisper('bye/' + id, { t: me.t }); store.del('me'); setTimeout(() => leave(), 250); };
-  net = new Net(['state', 'r/' + id], (t, v) => {
+  net = new Net(['state', 'r/' + id, 'here'], (t, v) => {
+    if (t === 'here') { hostAt = Date.now(); if (v && v.b > BUILD) newest(20000); if (!inGame()) { net.say('p/' + id, me); draw(); } return; }
     if (t === 'state') {
       if (!newer(v)) return; state = v; live = true;
       if ((v.gone[id] || 0) >= me.t) { store.del('me'); return leave('Jack took you out of the game. Enter your name to get back in.'); }
@@ -1009,7 +1041,7 @@ function player(who, id) {
       draw();
     } else if (v && v.host === hostId) { const now = Date.now(), rtt = now - v.t0; if (rtt >= 0 && rtt < 5000) times = [...times.slice(-11), { rtt, off: v.h - (v.t0 + now) / 2 }]; }
   }, up => { status(up); if (up) sync(); });
-  net.say('p/' + id, me); clearInterval(tick); tick = setInterval(sync, 25000); draw();
+  net.say('p/' + id, me); clearInterval(tick); let beat = 0; tick = setInterval(() => { if (++beat % 6 === 0) sync(); if (!inGame()) { net.say('p/' + id, me); draw(); } }, 4000); draw();
 }
 
 /* ---------- Movie pictures: kept on Jack's phone ---------- */
@@ -1116,7 +1148,7 @@ function host() {
     $('taps').onclick = e => { const id = e.target.closest('.tile')?.dataset.id, w = worth(slide()); if (id && slide().t === 'story' && !state.tie) { const x = state.votes[id], c = x ? x.c : 0; if (!x) state.votes[id] = { v: 'naughty', c }; else if (x.v === 'naughty') x.v = 'nice'; else delete state.votes[id]; return commit(); } if (!id || !w) return; award(id, (state.won[slide().n] || {})[id] ? 0 : w); commit(); };
     $('calls').onclick = e => { if (e.target.id === 'right') right(); if (e.target.id === 'wrong') wrong(); const b = e.target.closest('button')?.dataset || {}; if (b.game) play(b.game); if (b.pick) count(b.pick); };
     onkeydown = e => { if (role !== 'host' || panel || album || away) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') { if (slide().t !== 'end') next(); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { if (state.at || state.game) back(); } };
-    for (const [id, v] of early) joined(id, v); commit();
+    for (const [id, v] of early) joined(id, v); commit(); here();
   }
   function draw() {
     if (!ready) return; drawStage(); const d = slide(), s = d.n === undefined || state.game !== 'crimes' ? null : SUSPECTS[d.n], tale = state.game === 'list' && d.n !== undefined ? STORIES[d.n] : null, w = worth(d), n = state.players.length, b = state.buzz, full = d.t === 'clue' && d.k === s.charges.length, flick = d.t === 'pic' || d.t === 'film' ? reel(d.n) : null;
@@ -1142,7 +1174,7 @@ function host() {
     const el = document.createElement('div'), rest = PLAYERS.filter(p => !state.players.some(x => known(x.name) === p)); el.className = 'panel';
     el.innerHTML = `<div><h2>Players</h2>${state.players.length ? `<ul>${state.players.map(p => `<li>${pic(p)}<span>${esc(p.name)}<small>${p.phone ? 'On their phone' : 'No phone'}</small></span><button type="button" data-out="${p.id}">Remove</button></li>`).join('')}</ul>` : '<p>Nobody has joined yet.</p>'}
       ${rest.length ? `<h3>Playing without a phone</h3><p>Tap a name to put them on the scoreboard.</p><div class="row">${rest.map(p => `<button type="button" class="add" data-add="${p}">${p}</button>`).join('')}</div>` : ''}
-      <div class="row"><button type="button" class="btn" data-do="close">Done</button>${state.game ? '<button type="button" class="btn alt" data-do="switch">Switch games</button>' : ''}<button type="button" class="btn alt" data-do="album">Movie pictures</button><button type="button" class="btn alt" data-do="new">${armed === 'panel-new' ? 'Tap again to erase scores' : state.game ? 'Restart this game' : 'Erase all scores'}</button><button type="button" class="btn alt" data-do="clear">${armed === 'clear' ? 'Tap again to remove everyone' : 'Remove everyone'}</button></div><p><button type="button" class="btn plain" data-do="leave">Not Jack?</button></p></div>`;
+      <div class="row"><button type="button" class="btn" data-do="close">Done</button>${state.game ? '<button type="button" class="btn alt" data-do="switch">Switch games</button>' : ''}<button type="button" class="btn alt" data-do="album">Movie pictures</button><button type="button" class="btn alt" data-do="new">${armed === 'panel-new' ? 'Tap again to erase scores' : state.game ? 'Restart this game' : 'Erase all scores'}</button><button type="button" class="btn alt" data-do="clear">${armed === 'clear' ? 'Tap again to remove everyone' : 'Remove everyone'}</button></div><p>Connection: ${(r => `${r.filter(x => x.up).length} of ${r.length} lines working`)(net.relays)}. Version ${BUILD}.</p><p><button type="button" class="btn plain" data-do="leave">Not Jack?</button></p></div>`;
     el.onclick = async e => {
       const t = e.target.closest('button')?.dataset; if (!t) return;
       if (t.out) { remove(t.out); commit(); } else if (t.add) { const id = await idFor(t.add); if (!state.players.some(p => p.id === id)) { state.players.push({ id, name: t.add, phone: 0 }); state.players.sort((a, b) => PLAYERS.indexOf(a.name) - PLAYERS.indexOf(b.name)); } commit(); }
@@ -1183,21 +1215,25 @@ function host() {
     } catch { adding = null; oops = 'That picture didn’t open. Try another one.'; draw(); }
   }
 
+  const here = () => net?.whisper('here', { h: TAB, b: BUILD });
   const early = new Map(); let start = setTimeout(begin, 6000), quick = null;
-  net = new Net(['state', 'p/+', 'b/+', 'v/+', 's/+', 'bye/+', 'tv'], (t, v) => {
+  net = new Net(['state', 'p/+', 'b/+', 'v/+', 's/+', 'bye/+', 'tv', 'old/p/+', 'old/s/+'], (t, v) => {
+    if (t.startsWith('old/')) { spotOld(t, v); return notice(away ? '' : oldNote()); }
     const [kind, id] = t.split('/');
     if (t === 'state') { if (!v) return; if (!ready) { if (!remote || v.seq > remote.seq) remote = v; return; } if (v.host !== TAB && v.seq >= state.seq) { state = v; away = true; draw(); } }
-    else if (t === 'tv') { const was = Date.now() - tvSeen < 32000; tvSeen = Date.now(); tvHave = (v && v.have) || []; if (!was || slide().t === 'pic') draw(); feed(); }
+    else if (t === 'tv') { if (ready && !away) here(); const was = Date.now() - tvSeen < 32000; tvSeen = Date.now(); tvHave = (v && v.have) || []; if (!was || slide().t === 'pic') draw(); feed(); }
     else if (kind === 'p') { if (!ready) early.set(id, v); else if (!away) joined(id, v); }
     else if (kind === 's') { if (ready && !away && v) net.whisper('r/' + id, { t0: v.t0, h: Date.now(), host: TAB }); }
     else if (kind === 'bye') { if (ready && !away && v && people.get(id)?.t === v.t) { remove(id); commit(); } }
     else if (kind === 'v') { if (ready && !away) voted(id, v); }
     else if (kind === 'b') { if (ready && !away) buzzed(id, v); }
   }, up => { status(up); if (up && !ready && !quick) quick = setTimeout(() => { clearTimeout(start); begin(); }, 1600); });
-  clearInterval(tick); tick = setInterval(() => ready && ['cover', 'rules', 'rules2', 'rules3'].includes(slide().t) && !panel && !album && draw(), 8000);
+  clearInterval(tick); let beat = 0; tick = setInterval(() => { if (!ready) return; if (!away) here(); notice(away ? '' : oldNote()); if (++beat % 2 === 0) refresh(); }, 4000);
+  const refresh = () => ['cover', 'rules', 'rules2', 'rules3'].includes(slide().t) && !panel && !album && draw();
 }
 
 /* ---------- Start ---------- */
+newest(0);
 { const r = store.get('role'); if (r && ['host', 'tv', 'player'].includes(r.role) && (r.role !== 'player' || tidy(r))) enter(r); else gate(); }
 
 }
